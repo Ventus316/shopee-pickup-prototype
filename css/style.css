@@ -105,7 +105,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .a1top .ic{position:absolute;top:43px;width:44px;height:44px;display:grid;place-items:center;color:#fff}
 .a1top .promo{position:absolute;left:24px;top:104px;font-size:13px;font-weight:500;line-height:18px;color:#fff}
 .a1top .quick{position:absolute;left:12px;right:12px;top:130px;display:flex;justify-content:space-between}
-.a1top .quick div{width:67px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;line-height:16px}
+.a1top .quick>*{width:67px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:500;line-height:16px}
 .a1top .quick i{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;color:var(--brand-600)}
 .a1body{margin-top:-14px;padding:0 12px 64px;display:flex;flex-direction:column;gap:12px;position:relative}
 .pick{position:relative;display:block;width:100%;text-align:left;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.08);padding:76px 0 12px}
@@ -122,7 +122,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .pick .r .cs .cnt{min-width:29px}
 .sec-h{display:flex;align-items:center;justify-content:space-between;height:26px}
 .sec-h b{font-size:18px;line-height:26px}
-.sec-h span{font-size:13px;color:var(--n600);padding-right:4px}
+.sec-h button{font-size:13px;color:var(--n600);padding:0 4px;height:44px;margin-right:-4px}
 
 /* ---------- B1 購買清單｜可取貨 ---------- */
 .list{padding:12px 12px 24px;display:flex;flex-direction:column;gap:8px}
@@ -210,22 +210,22 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lock{position:absolute;inset:0;background:linear-gradient(180deg,#293359,#8C524D);color:#fff;overflow:hidden}
 .lock .date{position:absolute;left:0;right:0;top:90px;text-align:center;font-size:16px;font-weight:500;line-height:22px}
 .lock .time{position:absolute;left:0;right:0;top:110px;text-align:center;font-size:72px;font-weight:700;line-height:101px}
-.lock .nt{position:absolute;left:12px;right:12px;height:120px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--n900);text-align:left}
+.lock .nt{position:absolute;left:12px;right:12px;width:calc(100% - 24px);height:120px;border-radius:20px;background:rgba(255,255,255,.92);color:var(--n900);text-align:left}
 .lock .nt .lg{position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:7px;background:var(--brand-600);color:#fff;display:grid;place-items:center}
 .lock .nt .an{position:absolute;left:52px;top:17px;font-size:13px;font-weight:500;line-height:18px}
 .lock .nt .when{position:absolute;right:32px;top:17px;font-size:12px;line-height:17px;color:var(--n600)}
 .lock .nt b{position:absolute;left:14px;top:50px;font-size:16px;line-height:22px}
 .lock .nt .t2{position:absolute;left:14px;top:78px;font-size:13px;line-height:18px}
-.lock .old{position:absolute;left:12px;right:12px;top:564px;height:72px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--n900);padding:12px 14px;font-size:13px;line-height:18px}
+.lock .old{position:absolute;left:12px;right:12px;width:calc(100% - 24px);text-align:left;top:564px;height:72px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--n900);padding:12px 14px;font-size:13px;line-height:18px}
 .lock .old b{font-weight:500}
-.lock .old div{margin-top:6px}
-.lock .unl{position:absolute;left:0;right:0;top:740px;text-align:center;font-size:13px;line-height:18px}
+.lock .old div,.lock .old>*{display:block}.lock .old div{margin-top:6px}
+.lock .unl{position:absolute;left:0;right:0;width:100%;top:728px;height:44px;color:#fff;text-align:center;font-size:13px;line-height:18px}
 
 /* ---------- D 系列 ---------- */
 .seg{flex:none;position:relative;height:48px;background:#fff;display:flex}
-.seg span{flex:1;text-align:center;padding-top:12px;font-size:15px;line-height:18px;color:var(--n600)}
-.seg span.on{color:var(--brand-600);font-weight:700}
-.seg i{position:absolute;left:30px;top:45px;width:60px;height:3px;background:var(--brand-600)}
+.seg>button{flex:1;text-align:center;padding-top:12px;font-size:15px;line-height:18px;color:var(--n600)}
+.seg>button.on{color:var(--brand-600);font-weight:700}
+.seg i{position:absolute;left:calc(var(--k,0)*33.333% + 16.667% - 30px);transition:left .2s;top:45px;width:60px;height:3px;background:var(--brand-600)}
 .nlist{padding:12px;display:flex;flex-direction:column;gap:12px}
 .nc{position:relative;display:block;width:100%;height:84px;background:#fff;border-radius:12px;text-align:left}
 .nc .bb{position:absolute;left:14px;top:20px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--n50);color:var(--n600)}
@@ -255,8 +255,8 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .sh{display:flex;align-items:center;height:44px;gap:5px;padding-left:3px;font-size:15px;font-weight:700;line-height:18px}
 .sh svg{color:var(--n600)}
 .sh .tag{margin-left:9px;font-weight:500}
-.orow{position:relative;display:flex;gap:12px;background:#fff;border-radius:12px;padding:12px;margin-top:4px;margin-bottom:12px;min-height:88px}
-.orow .tx{display:flex;flex-direction:column;justify-content:center}
+.orow{position:relative;display:flex;width:100%;text-align:left;gap:12px;background:#fff;border-radius:12px;padding:12px;margin-top:4px;margin-bottom:12px;min-height:88px}
+.orow .tx{display:flex;flex-direction:column;justify-content:center;min-width:0;padding-right:70px}.orow .tx>span{display:block}
 .orow .row-s{margin-top:5px}
 .orow .eta{margin-top:5px;font-size:12px;font-weight:500;line-height:14px}
 .pill{position:absolute;right:12px;top:30px;width:62px;height:26px;border-radius:13px;background:var(--n50);color:var(--n600);font-size:12px;font-weight:700;line-height:26px;text-align:center}
@@ -270,9 +270,9 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .stc .ed{position:absolute;right:12px;top:32px;font-size:13px;line-height:16px;color:var(--n600)}
 .addst{height:48px;border:1px dashed var(--n300);border-radius:12px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--n600);font-size:15px;width:100%}
 .subtabs{flex:none;position:relative;height:48px;background:#fff;border-bottom:1px solid var(--n300);display:flex}
-.subtabs span{flex:1;text-align:center;padding-top:13px;font-size:15px;line-height:22px;color:var(--n600)}
-.subtabs span.on{color:var(--brand-600);font-weight:700}
-.subtabs i{position:absolute;left:60px;top:44px;width:60px;height:3px;border-radius:2px;background:var(--brand-500)}
+.subtabs>button{flex:1;text-align:center;padding-top:13px;font-size:15px;line-height:22px;color:var(--n600)}
+.subtabs>button.on{color:var(--brand-600);font-weight:700}
+.subtabs i{position:absolute;left:calc(var(--k,0)*50% + 25% - 30px);transition:left .2s;top:44px;width:60px;height:3px;border-radius:2px;background:var(--brand-500)}
 .rvl{padding:12px 12px 24px;display:flex;flex-direction:column;gap:8px}
 .rv{position:relative;height:88px;background:#fff;border-radius:12px}
 .rv img{position:absolute;left:12px;top:12px;width:64px;height:64px}
@@ -301,8 +301,8 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .e1top .search span{color:var(--n900)}
 .e1top .cart{position:absolute;right:9px;top:42px;width:44px;height:44px;display:grid;place-items:center;color:#fff}
 .sort{flex:none;height:44px;background:#fff;display:flex}
-.sort span{width:20%;text-align:center;padding-top:11px;font-size:15px;line-height:22px}
-.sort span.on{color:var(--brand-600);font-weight:700;font-size:16px}
+.sort>*{width:20%;text-align:center;padding-top:11px;font-size:15px;line-height:22px}
+.sort>.on{color:var(--brand-600);font-weight:700;font-size:16px}
 .sort .flt{display:flex;align-items:center;justify-content:center;gap:4px;padding-top:0}
 .gridpad{padding:12px 12px 24px}
 .e2img{position:relative;height:330px;flex:none}
@@ -314,7 +314,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .pinfo .pr{position:absolute;left:16px;top:12px;font-size:22px;font-weight:700;line-height:30px;color:var(--brand-600)}
 .pinfo .free{position:absolute;left:100px;top:20px;height:22px;padding:0 6px;border-radius:4px;background:var(--brand-50);color:var(--brand-700);font-size:12px;font-weight:500;line-height:22px}
 .pinfo .tt{position:absolute;left:16px;top:52px;width:300px;font-size:16px;font-weight:500;line-height:22px}
-.pinfo .hrt{position:absolute;right:17px;top:55px;color:var(--n600)}
+.pinfo .hrtb{position:absolute;right:7px;top:45px;width:44px;height:44px;display:grid;place-items:center;color:var(--n600)}.pinfo .hrtb.on{color:var(--brand-600)}.pinfo .hrtb.on svg{fill:currentColor}
 .pinfo .rt{position:absolute;left:16px;top:104px;display:flex;align-items:center;gap:2px;color:var(--rating)}
 .pinfo .rt svg{fill:currentColor;stroke-width:0}
 .pinfo .rt span{margin-left:6px;font-size:13px;line-height:18px;color:var(--n600)}
@@ -365,7 +365,7 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .cobar .p{position:absolute;left:16px;top:30px;font-size:22px;font-weight:700;line-height:31px;color:var(--brand-600)}
 .cobar .btn{position:absolute;right:16px;top:11px;width:168px}
 .e5{padding:12px}
-.e5 .srch{height:40px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:9px;padding-left:11px;font-size:15px;color:var(--n600)}
+.e5 .srch{height:44px;border-radius:20px;background:#fff;display:flex;align-items:center;gap:9px;padding-left:11px;font-size:15px;color:var(--n600)}
 .e5 h3{margin:16px 4px 11px;font-size:15px;line-height:21px}
 .e5 .fav{position:relative;display:block;width:100%;height:84px;background:#fff;border-radius:12px;margin-bottom:12px;text-align:left}
 .e5 .fav.on{outline:1.5px solid var(--brand-600);outline-offset:-1.5px}
@@ -396,13 +396,13 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .banner img{position:absolute;right:8px;top:12px;width:80px;height:80px;border-radius:8px;object-fit:cover}
 .chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:12px -12px 0;padding:0 12px}
 .chiprow::-webkit-scrollbar{display:none}
-.chiprow span{flex:none;height:36px;padding:0 14px;border:1px solid var(--n300);border-radius:18px;background:#fff;font-size:15px;line-height:34px}
-.chiprow span.on{background:var(--brand-50);border-color:var(--brand-600);color:var(--brand-700);font-weight:500}
+.chiprow>button{flex:none;height:36px;padding:0 14px;border:1px solid var(--n300);border-radius:18px;background:#fff;font-size:15px;line-height:34px}
+.chiprow>button.on{background:var(--brand-50);border-color:var(--brand-600);color:var(--brand-700);font-weight:500}
 .f1 h3{margin:12px 4px 8px;font-size:18px;line-height:26px}
 .ltabs{flex:none;position:relative;height:44px;background:#fff;border-bottom:1px solid var(--n300);display:flex}
-.ltabs span{flex:1;text-align:center;padding-top:11px;font-size:15px;line-height:22px;color:var(--n600)}
-.ltabs span.on{color:var(--brand-600);font-weight:700}
-.ltabs i{position:absolute;left:25px;top:40px;width:40px;height:3px;border-radius:2px;background:var(--brand-500)}
+.ltabs>button{flex:1;text-align:center;padding-top:11px;font-size:15px;line-height:22px;color:var(--n600)}
+.ltabs>button.on{color:var(--brand-600);font-weight:700}
+.ltabs i{position:absolute;left:calc(var(--k,0)*25% + 12.5% - 20px);transition:left .2s;top:40px;width:40px;height:3px;border-radius:2px;background:var(--brand-500)}
 .lgrid{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:12px;padding:12px 12px 24px}
 .lc{position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:272px;background:#fff;border-radius:12px;overflow:hidden;text-align:left}
 .lc img{width:100%;height:200px;object-fit:cover}
@@ -412,5 +412,137 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lc .vw{position:absolute;left:8px;top:178px;color:#fff;font-size:12px;font-weight:500;line-height:16px;z-index:1}
 .lc .t{position:absolute;left:10px;right:10px;top:208px;font-size:13px;line-height:18px}
 .lc .s{position:absolute;left:10px;top:248px;font-size:12px;font-weight:500;line-height:16px;color:var(--n600)}
+
+/* ---------- 0.4.0 網頁加做：按鈕化的分頁、搜尋、購物車、聊聊、錢包、優惠券、彈窗 ---------- */
+.seg>button{height:48px;padding:0 0 6px}
+.subtabs>button,.ltabs>button{height:100%;padding:0}
+.sort>*{height:44px;padding:0!important}
+.sort .flt.on{color:var(--brand-600);font-weight:700}
+.phone{position:relative}
+.toast{position:absolute;left:50%;bottom:150px;z-index:20;max-width:calc(100% - 48px);transform:translate(-50%,8px);padding:10px 16px;border-radius:20px;background:rgba(34,34,34,.92);color:#fff;font-size:14px;line-height:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.bdg{position:absolute;right:2px;top:2px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:var(--brand-600);font-size:12px;font-weight:700;line-height:18px;text-align:center}
+.e1top .search{text-align:left}
+.e1top .search>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qf{right:66px!important}
+.qf input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--n900);padding:0 8px 0 0}
+.qf input::placeholder{color:var(--n600)}
+.qf input::-webkit-search-cancel-button{cursor:pointer}
+.qf:focus-within{outline:2px solid #fff;outline-offset:1px}
+.qgo{position:absolute;right:6px;top:42px;width:56px;height:44px;color:#fff;font-size:15px;font-weight:700;text-align:center}
+.qbody{padding:4px 16px 24px}
+.qh{display:flex;align-items:center;justify-content:space-between;height:44px;margin-top:8px}
+.qh b{font-size:15px;line-height:21px}
+.qh button{display:flex;align-items:center;gap:4px;height:44px;font-size:13px;color:var(--n600)}
+.qchips{display:flex;flex-wrap:wrap;gap:8px}
+.qchips.c{justify-content:center;margin-top:16px}
+.qchips button{display:flex;align-items:center;gap:4px;height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid var(--n300);font-size:14px;color:var(--n900)}
+.qchips button svg{color:var(--n600)}
+.sgl{display:flex;flex-direction:column;background:#fff;border-radius:12px;margin-top:8px;overflow:hidden}
+.sg{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 16px;text-align:left;font-size:15px;line-height:21px;color:var(--n900)}
+.sg+.sg{border-top:1px solid var(--n50)}
+.sg>svg{color:var(--n600)}
+.sg>span{flex:1;min-width:0}
+.sg small{display:block;font-size:12px;line-height:17px;color:var(--n600)}
+.sg .thumb{width:40px;height:40px}
+.rsec{display:flex;flex-direction:column;background:#fff;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.rsec .more{padding:8px 16px 12px;font-size:12px;line-height:17px;color:var(--n600)}
+.emp2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:72px 24px 24px;color:var(--n600)}
+.emp2 .ei{width:64px;height:64px;border-radius:32px;background:#fff;display:grid;place-items:center;margin-bottom:6px}
+.emp2 .ei svg{width:32px;height:32px}
+.emp2 b{font-size:16px;line-height:22px;color:var(--n900)}
+.emp2 span{font-size:13px;line-height:18px}
+.emp2 .btn{margin-top:12px}
+.btn.sm{width:auto;height:36px;padding:0 16px;border-radius:18px;font-size:14px;line-height:20px;flex:none}
+/* 疊加彈窗 */
+.ovs{padding:0 16px 24px;display:flex;flex-direction:column}
+.ovs .oh{display:flex;align-items:center;justify-content:space-between;height:56px}
+.ovs .oh b{font-size:18px;line-height:26px}
+.ovs .cls{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;color:var(--n600)}
+.ovs .lb{margin:12px 0 10px;font-size:15px;font-weight:700;line-height:21px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}
+.chips2.c{justify-content:center;margin-top:16px}
+.chips2 .chip{height:36px;line-height:36px;display:inline-flex;align-items:center;gap:2px}
+.chips2 .chip.on{line-height:34px}
+.row2{display:flex;gap:12px;margin-top:24px}
+.row2 .btn{flex:1;height:48px;border-radius:24px}
+.rp{display:flex;align-items:center;gap:12px}
+.rp.col{flex-direction:column;align-items:flex-start;gap:4px}
+.stars{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.stars button{width:48px;height:48px;display:grid;place-items:center;color:var(--n300)}
+.stars button svg{width:36px;height:36px;fill:currentColor;stroke-width:0}
+.stars button.on{color:var(--rating)}
+.rst{position:absolute;left:240px;top:24px;width:88px;display:flex;justify-content:center;gap:2px;color:var(--rating)}
+.rst svg{fill:currentColor;stroke-width:0}
+/* D11 狀態與物流進度 */
+.det .stt.ship{background:var(--n0)}
+.det .stt.ship b{color:var(--n900)}
+.det .stt{height:auto;min-height:76px}
+.tl{list-style:none;margin:0;padding:16px;display:flex;justify-content:space-between;position:relative}
+.tl li{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:17px;color:var(--n600)}
+.tl li i{position:relative;z-index:1;width:12px;height:12px;border-radius:6px;background:var(--n300)}
+.tl li+li::before{content:"";position:absolute;left:-50%;right:50%;top:5px;height:2px;background:var(--n300)}
+.tl li.on i,.tl li.on+li.on::before{background:var(--ok-600)}
+.tl li.on{color:var(--n900)}
+.tl li.now{font-weight:700;color:var(--ok-600)}
+.tl li.now i{box-shadow:0 0 0 4px var(--ok-50)}
+/* E2 賣場列 */
+.shoprow{display:flex;align-items:center;gap:12px;width:100%;height:64px;background:#fff;margin-top:10px;padding:0 12px 0 16px;text-align:left;color:var(--n600)}
+.shoprow>span{flex:1}
+.shoprow b{display:block;font-size:15px;font-weight:500;line-height:21px;color:var(--n900)}
+.shoprow small{display:block;font-size:12px;line-height:17px}
+.buybar .sm{position:relative}
+/* 購物車 */
+.cartl{padding:12px;display:flex;flex-direction:column;gap:8px}
+.ctr{position:relative;height:120px;background:#fff;border-radius:12px}
+.ctr .go{position:absolute;left:0;top:0;width:100%;height:96px;border-radius:12px}
+.ctr img{position:absolute;left:12px;top:12px;width:72px;height:72px;pointer-events:none}
+.ctr .row-n{position:absolute;left:96px;top:12px;right:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.ctr .row-s{position:absolute;left:96px;top:38px;pointer-events:none}
+.ctr .p{position:absolute;left:96px;top:60px;font-size:16px;font-weight:700;line-height:22px;color:var(--brand-600);pointer-events:none}
+.ctr .qty{right:56px;top:76px;width:108px;height:36px;background:#fff}
+.ctr .rm{position:absolute;right:6px;top:72px;width:44px;height:44px;display:grid;place-items:center;color:var(--n600)}
+/* 聊聊 */
+.thl{padding:12px;display:flex;flex-direction:column;gap:8px}
+.th{position:relative;display:block;width:100%;height:76px;background:#fff;border-radius:12px;text-align:left}
+.th .av2{position:absolute;left:14px;top:16px;width:44px;height:44px;border-radius:22px;background:var(--brand-50);color:var(--brand-600);display:grid;place-items:center}
+.th b{position:absolute;left:70px;top:14px;font-size:15px;line-height:21px}
+.th .t2{position:absolute;left:70px;right:16px;top:40px;font-size:13px;line-height:18px;color:var(--n600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.th .t3{position:absolute;right:14px;top:16px;font-size:12px;line-height:17px;color:var(--n600)}
+.msgs{padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.msgs .m{max-width:78%;align-self:flex-start;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#fff;font-size:15px;line-height:21px}
+.msgs .m.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--brand-600);color:#fff}
+.chatq{flex:none;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px 12px;background:var(--n50)}
+.chatq::-webkit-scrollbar{display:none}
+.chatq button{flex:none;height:36px;padding:0 14px;border-radius:18px;background:#fff;border:1px solid var(--brand-600);color:var(--brand-700);font-size:14px}
+.chatin{flex:none;display:flex;align-items:center;gap:4px;height:60px;padding:0 4px 0 12px;background:#fff;border-top:1px solid var(--n300)}
+.chatin input{flex:1;min-width:0;height:44px;border:1px solid var(--n300);border-radius:22px;padding:0 16px;font:inherit;font-size:15px;outline:0}
+.chatin input:focus{border-color:var(--brand-600)}
+.chatin button{width:48px;height:48px;display:grid;place-items:center;color:var(--brand-600)}
+/* 錢包、優惠券 */
+.wal{padding:12px;display:flex;flex-direction:column;gap:12px}
+.wal h3{margin:4px 4px 0;font-size:15px;line-height:21px}
+.wc{padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.wc .l{display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;color:var(--n600)}
+.wc b{font-size:28px;line-height:36px}
+.wc .s{font-size:12px;line-height:17px;color:var(--n600)}
+.wal .kv div span:last-child{font-weight:500}
+.wal .kv .up{color:var(--ok-600)}
+.cpl{padding:12px;display:flex;flex-direction:column;gap:8px}
+.cpn{display:flex;align-items:center;gap:12px;min-height:88px;background:#fff;border-radius:12px;padding:12px 16px 12px 0;overflow:hidden}
+.cpn .v{flex:none;align-self:stretch;width:84px;margin:-12px 0;display:grid;place-items:center;background:var(--brand-50);color:var(--brand-700);font-size:18px;font-weight:700;text-align:center;border-right:2px dashed var(--brand-600)}
+.cpn .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cpn .tx b{font-size:15px;line-height:21px}
+.cpn .tx span{font-size:12px;line-height:17px;color:var(--n600)}
+/* E5 門市搜尋 */
+.e5 .srch input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:inherit;font-size:15px;color:var(--n900);padding-right:12px}
+.e5 .srch input::placeholder{color:var(--n600)}
+.e5 .srch:focus-within{outline:2px solid var(--brand-600);outline-offset:1px}
+.e5 .nb{min-height:56px;height:auto;padding:8px 16px;text-align:left;gap:12px}
+.e5 .nb.on{outline:1.5px solid var(--brand-600);outline-offset:-1.5px}
+.e5 .nb .nn{flex:1;min-width:0;font-size:15px;color:var(--n900)}
+.e5 .nb .nn small{display:block;font-size:12px;line-height:17px;color:var(--n600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e5 .nb>span:last-child{flex:none}
+.none{padding:24px 8px;text-align:center;font-size:14px;color:var(--n600)}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

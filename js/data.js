@@ -35,47 +35,54 @@ export const ICONS = {
   store: '<path d="M2 7l2-4h16l2 4"/><path d="M2 7h20v3a3 3 0 0 1-5 2 3 3 0 0 1-5 0 3 3 0 0 1-5 0 3 3 0 0 1-5-2Z"/><path d="M4 12v9h16v-9"/><path d="M10 21v-5h4v5"/>',
   share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
   barcode: '<path d="M3 5v14M7 5v14M10 5v14M14 5v14M17 5v14M21 5v14"/>',
+  school: '<path d="M22 10L12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4Z"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15"/>',
 };
 
 // 商品（E 系列與首頁、商城、直播共用）
 export const P = {
-  p500: { n: '不鏽鋼保溫瓶 500ml', full: '不鏽鋼保溫瓶 500ml 霧灰｜12 小時保溫保冷', price: 399, img: 'img/cup1.jpg', sold: '已售 1.2 萬', spec: '霧灰、奶油白、墨綠｜500ml、750ml', colors: ['霧灰', '奶油白', '墨綠'], capL: '容量', caps: [['500ml', 0], ['750ml', 60]] },
-  v750: { n: '真空保溫瓶 750ml', full: '真空保溫瓶 750ml 墨綠｜24 小時保冷', price: 459, img: 'img/cup2.jpg', sold: '已售 1.2 萬', spec: '墨綠、霧黑、象牙白｜750ml、1000ml', colors: ['墨綠', '霧黑', '象牙白'], capL: '容量', caps: [['750ml', 0], ['1000ml', 80]] },
-  cup: { n: '隨行咖啡杯 防漏蓋', full: '隨行咖啡杯 防漏蓋｜單手開合', price: 329, img: 'img/cup3.jpg', sold: '已售 1.2 萬', spec: '珍珠白、石墨黑、霧灰｜360ml、480ml', colors: ['珍珠白', '石墨黑', '霧灰'], capL: '容量', caps: [['360ml', 0], ['480ml', 40]] },
-  mac: { n: '馬卡龍保溫瓶', full: '馬卡龍保溫瓶 3 色｜輕量 350g', price: 499, img: 'img/cup4.jpg', sold: '已售 1.2 萬', spec: '蜜桃、薄荷、薰衣草｜500ml、650ml', colors: ['蜜桃', '薄荷', '薰衣草'], capL: '容量', caps: [['500ml', 0], ['650ml', 50]] },
-  tee: { n: '純棉短袖 T 恤', full: '純棉短袖 T 恤｜100% 精梳棉', price: 290, img: 'img/shirt.jpg', sold: '已售 1.2 萬', spec: '白色、黑色、灰色｜M、L', colors: ['白色', '黑色', '灰色'], capL: '尺寸', caps: [['M', 0], ['L', 0]], capDefault: 1 },
-  s750: { n: '不鏽鋼保溫瓶 750ml', full: '不鏽鋼保溫瓶 750ml 霧灰｜12 小時保溫保冷', price: 459, img: 'img/cup1.jpg', sold: '已售 1.2 萬', spec: '霧灰、奶油白、墨綠｜750ml、1000ml', colors: ['霧灰', '奶油白', '墨綠'], capL: '容量', caps: [['750ml', 0], ['1000ml', 60]] },
-  v1000: { n: '真空保溫瓶 1000ml', full: '真空保溫瓶 1000ml 墨綠｜24 小時保冷', price: 539, img: 'img/cup2.jpg', sold: '已售 1.2 萬', spec: '墨綠、霧黑、象牙白｜1000ml、1500ml', colors: ['墨綠', '霧黑', '象牙白'], capL: '容量', caps: [['1000ml', 0], ['1500ml', 100]] },
+  p500: { n: '不鏽鋼保溫瓶 500ml', full: '不鏽鋼保溫瓶 500ml 霧灰｜12 小時保溫保冷', price: 399, img: 'img/cup1.jpg', sold: '已售 1.2 萬', spec: '霧灰、奶油白、墨綠｜500ml、750ml', colors: ['霧灰', '奶油白', '墨綠'], capL: '容量', caps: [['500ml', 0], ['750ml', 60]], cat: '保溫瓶', sh: 'mizu', soldN: 12000, kw: '水壺 蝦皮直送 不鏽鋼' },
+  v750: { n: '真空保溫瓶 750ml', full: '真空保溫瓶 750ml 墨綠｜24 小時保冷', price: 459, img: 'img/cup2.jpg', sold: '已售 1.2 萬', spec: '墨綠、霧黑、象牙白｜750ml、1000ml', colors: ['墨綠', '霧黑', '象牙白'], capL: '容量', caps: [['750ml', 0], ['1000ml', 80]], cat: '保溫瓶', sh: 'mizu', soldN: 9800, kw: '水壺 蝦皮直送 真空' },
+  cup: { n: '隨行咖啡杯 防漏蓋', full: '隨行咖啡杯 防漏蓋｜單手開合', price: 329, img: 'img/cup3.jpg', sold: '已售 1.2 萬', spec: '珍珠白、石墨黑、霧灰｜360ml、480ml', colors: ['珍珠白', '石墨黑', '霧灰'], capL: '容量', caps: [['360ml', 0], ['480ml', 40]], cat: '杯子', sh: 'cup', soldN: 7400, kw: '保溫瓶 保溫杯 咖啡 隨行杯' },
+  mac: { n: '馬卡龍保溫瓶', full: '馬卡龍保溫瓶 3 色｜輕量 350g', price: 499, img: 'img/cup4.jpg', sold: '已售 1.2 萬', spec: '蜜桃、薄荷、薰衣草｜500ml、650ml', colors: ['蜜桃', '薄荷', '薰衣草'], capL: '容量', caps: [['500ml', 0], ['650ml', 50]], cat: '保溫瓶', sh: 'pastel', soldN: 5300, kw: '水壺 馬卡龍' },
+  tee: { n: '純棉短袖 T 恤', full: '純棉短袖 T 恤｜100% 精梳棉', price: 290, img: 'img/shirt.jpg', sold: '已售 1.2 萬', spec: '白色、黑色、灰色｜M、L', colors: ['白色', '黑色', '灰色'], capL: '尺寸', caps: [['M', 0], ['L', 0]], capDefault: 1, cat: '服飾', sh: 'basic', soldN: 15200, kw: '衣服 上衣 短袖 T恤' },
+  s750: { n: '不鏽鋼保溫瓶 750ml', full: '不鏽鋼保溫瓶 750ml 霧灰｜12 小時保溫保冷', price: 459, img: 'img/cup1.jpg', sold: '已售 1.2 萬', spec: '霧灰、奶油白、墨綠｜750ml、1000ml', colors: ['霧灰', '奶油白', '墨綠'], capL: '容量', caps: [['750ml', 0], ['1000ml', 60]], cat: '保溫瓶', sh: 'mizu', soldN: 8320, kw: '水壺 蝦皮直送 不鏽鋼' },
+  v1000: { n: '真空保溫瓶 1000ml', full: '真空保溫瓶 1000ml 墨綠｜24 小時保冷', price: 539, img: 'img/cup2.jpg', sold: '已售 1.2 萬', spec: '墨綠、霧黑、象牙白｜1000ml、1500ml', colors: ['墨綠', '霧黑', '象牙白'], capL: '容量', caps: [['1000ml', 0], ['1500ml', 100]], cat: '保溫瓶', sh: 'mizu', soldN: 3100, kw: '水壺 蝦皮直送 真空 大容量' },
 };
-export const CASE = { n: '馬卡龍防摔手機殼', img: 'img/case.jpg' };
+P.case = { n: '馬卡龍防摔手機殼', full: '馬卡龍防摔手機殼｜四角氣囊', price: 249, img: 'img/case.jpg', sold: '已售 6,210', spec: '蜜桃、薄荷｜iPhone 15、iPhone 16', colors: ['蜜桃', '薄荷'], capL: '型號', caps: [['iPhone 15', 0], ['iPhone 16', 0]], cat: '3C 配件', sh: 'case', soldN: 6210, kw: '手機殼 手機 iPhone 防摔' };
 
 // 門市
 export const STORES = {
-  s711: { n: '7-11 信義公司門市', tag: '公司', tagIc: 'building', addr: '台北市信義區松仁路 100 號', code: 'SP 2026 1201 8842 3', ver: '821' },
-  sfm: { n: '全家 永和住家門市', tag: '住家', tagIc: 'house', addr: '新北市永和區永和路二段 50 號', code: 'SP 2026 1202 3388 5', ver: '388' },
-  shl: { n: '萊爾富 信義店', addr: '台北市信義區松高路 12 號' },
+  s711: { n: '7-11 信義公司門市', tag: '公司', tagIc: 'building', addr: '台北市信義區松仁路 100 號', sub: '松仁路 100 號｜120 m', near: '距公司 120 m', code: 'SP 2026 1201 8842 3', ver: '821' },
+  sfm: { n: '全家 永和住家門市', tag: '住家', tagIc: 'house', addr: '新北市永和區永和路二段 50 號', sub: '永和路二段 50 號｜80 m', near: '距家 80 m', code: 'SP 2026 1202 3388 5', ver: '388' },
+  shl: { n: '萊爾富 信義店', addr: '台北市信義區松高路 12 號', dist: '420 m' },
+  s711b: { n: '7-11 松仁門市', addr: '台北市信義區松仁路 58 號', dist: '350 m' },
+  sfm2: { n: '全家 松高店', addr: '台北市信義區松高路 1 號', dist: '510 m' },
+  s711c: { n: '7-11 永和門市', addr: '新北市永和區永和路二段 12 號', dist: '1.2 km' },
+  sok: { n: 'OK 超商 永和竹林店', addr: '新北市永和區竹林路 8 號', dist: '1.5 km' },
 };
 
 // 訂單：可取貨（ready）與運送中（ship）
 export const ORD = {
-  4821: { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true },
-  1093: { store: 's711', n: '純棉短袖 T 恤', img: 'img/shirt.jpg', spec: '白色 L', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true },
-  7756: { store: 's711', n: '馬卡龍防摔手機殼', img: 'img/case.jpg', spec: 'iPhone 15', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true },
-  3388: { store: 'sfm', n: '隨行咖啡杯 防漏蓋', img: 'img/cup3.jpg', spec: '珍珠白', due: '期限 12/06，剩 5 天', detailDue: '請在 12/06 前取件，剩 5 天', ready: true },
-  2290: { store: 's711', n: '馬卡龍保溫瓶', img: 'img/cup4.jpg', spec: '蜜桃', eta: '12/04 到店', etaLong: '預計 12/04（五）到店' },
-  5307: { store: 'sfm', n: '真空保溫瓶 750ml', img: 'img/cup2.jpg', spec: '墨綠', eta: '12/03 到店', etaLong: '預計 12/03（四）到店' },
-  6614: { store: 'shl', n: '不鏽鋼保溫瓶 750ml', img: 'img/cup1.jpg', spec: '奶油白', eta: '12/06 到店', etaLong: '預計 12/06（日）到店' },
+  4821: { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  1093: { store: 's711', n: '純棉短袖 T 恤', img: 'img/shirt.jpg', spec: '白色 L', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  7756: { store: 's711', n: '馬卡龍防摔手機殼', img: 'img/case.jpg', spec: 'iPhone 15', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  3388: { store: 'sfm', n: '隨行咖啡杯 防漏蓋', img: 'img/cup3.jpg', spec: '珍珠白', due: '期限 12/06，剩 5 天', detailDue: '請在 12/06 前取件，剩 5 天', ready: true, st: 'ready' },
+  2290: { store: 's711', n: '馬卡龍保溫瓶', img: 'img/cup4.jpg', spec: '蜜桃', eta: '12/04 到店', etaLong: '預計 12/04（五）到店', st: 'ship' },
+  5307: { store: 'sfm', n: '真空保溫瓶 750ml', img: 'img/cup2.jpg', spec: '墨綠', eta: '12/03 到店', etaLong: '預計 12/03（四）到店', st: 'ship' },
+  6120: { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', etaLong: '預計 12/03（四）到店', st: 'pending' },
+  '0917': { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', st: 'done', doneAt: '11/28 取件' },
+  '0864': { store: 's711', n: '純棉短袖 T 恤', img: 'img/shirt.jpg', spec: '白色 L', st: 'done', doneAt: '11/26 取件' },
+  '0652': { store: 's711', n: '馬卡龍防摔手機殼', img: 'img/case.jpg', spec: 'iPhone 15', st: 'done', doneAt: '11/20 取件' },
+  6614: { store: 'shl', n: '不鏽鋼保溫瓶 750ml', img: 'img/cup1.jpg', spec: '奶油白', eta: '12/06 到店', etaLong: '預計 12/06（日）到店', st: 'ship' },
 };
 export const READY = { s711: ['4821', '1093', '7756'], sfm: ['3388'] };
 export const SHIP = { s711: ['2290'], sfm: ['5307'], shl: ['6614'] };
 
 // D6 待出貨、D7 訂單已完成、D10 我的評價（Figma 為固定資料）
-export const PENDING = [{ n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', sub: '霧灰｜訂單末碼 6120', eta: '預計 12/03（四）到店' }];
-export const DONE = [
-  { n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', sub: '霧灰｜訂單末碼 0917' },
-  { n: '純棉短袖 T 恤', img: 'img/shirt.jpg', sub: '白色 L｜訂單末碼 0864' },
-  { n: '馬卡龍防摔手機殼', img: 'img/case.jpg', sub: 'iPhone 15｜訂單末碼 0652' },
-];
+export const PENDING = ['6120'];
+export const DONE = ['0917', '0864', '0652'];
 export const REVIEWS = [
   ['不鏽鋼保溫瓶 500ml', 'img/cup1.jpg', '霧灰｜訂單末碼 4821'],
   ['純棉短袖 T 恤', 'img/shirt.jpg', '白色 L｜訂單末碼 1093'],
@@ -101,3 +108,33 @@ export const LIVES = [
 
 // 7-11 統一條碼的條紋（照 Figma C2 的位置與寬度，280×96）
 export const BARS_711 = [[0,2],[4,1],[6,2],[10,1],[14,3],[19,2],[24,3],[28,2],[31,3],[35,3],[40,1],[42,4],[49,1],[52,4],[57,2],[61,3],[65,1],[69,2],[72,3],[76,1],[80,2],[84,1],[88,1],[92,2],[95,3],[100,4],[106,1],[108,2],[111,1],[114,3],[119,4],[124,2],[128,2],[133,2],[137,2],[140,3],[144,2],[149,4],[156,4],[163,3],[168,3],[172,2],[176,1],[179,3],[185,2],[190,1],[193,3],[198,1],[202,2],[207,3],[212,1],[216,4],[221,1],[223,3],[229,3],[235,1],[239,1],[241,1],[243,3],[249,4],[254,2],[257,2],[261,1],[264,1],[266,4],[271,1],[273,3]];
+
+// 搜尋：熱門關鍵字、取件相關字（會出現「去購買清單」捷徑）、同義詞
+export const HOT = ['保溫瓶', '咖啡杯', 'T 恤', '手機殼', '7-11', '可取貨'];
+export const PICKWORDS = ['取件', '取貨', '可取', '條碼', '包裹', '到店', '領貨'];
+export const SYN = { 小七: '711', seven: '711', 水壺: '瓶', 杯子: '杯', 衣服: 't恤', 上衣: 't恤', 手機: '手機殼', 全家便利商店: '全家' };
+
+// 選擇取件門市：附近門市
+export const NEARBY = ['s711b', 'shl', 'sfm2'];
+
+// 聊聊（賣家與客服）
+export const THREADS = {
+  mizu: { n: 'Mizu 官方旗艦', t: '12/01', msgs: ['您好，保溫瓶 12/01 已出貨，預計 12/03 到店喔！'] },
+  basic: { n: 'Basic 服飾', t: '11/29', msgs: ['T 恤尺寸有問題可以隨時問我們'] },
+  pastel: { n: 'Pastel 生活', t: '11/27', msgs: ['馬卡龍新色下週上架，敬請期待'] },
+  cup: { n: '隨行選物', t: '11/25', msgs: ['防漏蓋可單獨加購，有需要再告訴我們'] },
+  case: { n: '殼殼小舖', t: '11/18', msgs: ['手機殼已出貨，謝謝您的購買'] },
+  cs: { n: '蝦皮客服', t: '11/15', msgs: ['您好，請問需要什麼協助？'] },
+};
+export const QUICK_ASK = ['什麼時候到店？', '可以改取件門市嗎？', '可以一次取多件嗎？'];
+
+// 優惠券
+export const COUPONS = [
+  { id: 'c1', v: '免運', t: '超商取貨免運券', d: '滿 $199 可用', exp: '12/31 到期', got: true, to: 'E1/每日新發現' },
+  { id: 'c2', v: '$20', t: '全站折價券', d: '滿 $399 可用', exp: '12/15 到期', to: 'E1/每日新發現' },
+  { id: 'c3', v: '9 折', t: '商城品牌週', d: '蝦皮商城商品可用', exp: '12/07 到期', to: 'F1' },
+  { id: 'c4', v: '10 倍', t: '直播蝦幣回饋', d: '直播商品限定', exp: '12/10 到期', to: 'F2' },
+];
+
+// 蝦幣紀錄（固定的舊紀錄）
+export const COINLOG = [['11/28 訂單 0864 完成回饋', '+12'], ['11/20 結帳折抵', '-30'], ['11/15 每日簽到', '+1']];
