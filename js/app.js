@@ -1,7 +1,7 @@
 // 蝦皮取件優化｜可操作原型。畫面、文字、流程照 Figma「蝦皮取件優化 UI」04 Prototype；
 // Figma 沒畫但使用者自然會點的地方（搜尋、購物車、聊聊、評價、優惠券、門市編輯…）也補上反應。
 import { ICONS, P, STORES, ORD, READY, SHIP, PENDING, DONE, REVIEWS, HOME_GRID, MALL_GRID, LIVES, BARS_711,
-  HOT, PICKWORDS, SYN, NEARBY, THREADS, QUICK_ASK, COUPONS, COINLOG } from './data.js?v=7';
+  HOT, PICKWORDS, SYN, NEARBY, THREADS, QUICK_ASK, COUPONS, COINLOG } from './data.js?v=8';
 
 const app = document.getElementById('app');
 const KEY = 'shopee-pickup-figma-v1';
@@ -86,17 +86,17 @@ V.A1 = () => {
   const Q = [['zap', '蝦皮直送', 'E1/蝦皮直送'], ['truck', '免運', 'CP'], ['coins', '蝦幣', 'W'], ['wallet', '錢包', 'W'], ['ticket', '領券', 'CP']];
   return `<div class="scr"><div class="body">
   <div class="a1top">${sb()}
-    <button class="search" data-a="toQ" data-k="">${ic('search', '', 'color:var(--n900)')}<span>保溫瓶</span></button>
+    <button class="search" data-a="toQ" data-k="">${ic('search', '', 'color:var(--n600)')}<span>保溫瓶</span></button>
     <button class="ic" style="right:41px" data-go="CART" aria-label="購物車${cartN() ? ` ${cartN()} 件` : ''}">${ic('cart')}${bdg(cartN())}</button><button class="ic" style="right:5px" data-go="CL" aria-label="聊聊">${ic('chat')}</button>
     <div class="promo">雙 11 延長賽｜全站免運</div>
     <div class="quick">${Q.map(([i, t, r]) => `<button data-go="${r}"><i>${ic(i)}</i>${t}</button>`).join('')}</div>
   </div>
   <div class="a1body">
-    <button class="pick" data-go="B1" aria-label="${n} 件可取貨，查看購買清單">
+    <div class="pick" data-go="B1"><button class="pgo" data-go="B1" aria-label="${n} 件可取貨，查看購買清單"></button>
       <span class="ib">${ic('store')}</span><span class="tt">${n} 件可取貨</span>
       ${n ? `<span class="due">${ic('clock', 'i18')}${dueS()}</span>` : ''}${ic('right', 'chev')}<span class="line"></span>
-      ${row('s711', l711, '7-11 信義公司門市')}${row('sfm', lH, '全家 永和住家門市')}${row('shl', false, '萊爾富 信義店')}
-    </button>
+      <div class="prs" tabindex="0" role="group" aria-label="各門市包裹">${row('s711', l711, '7-11 信義公司門市')}${row('sfm', lH, '全家 永和住家門市')}${row('shl', false, '萊爾富 信義店')}</div>
+    </div>
     <div><div class="sec-h"><b>每日新發現</b><button data-go="E1/${ALLKW}">看更多 ›</button></div>
     <div class="grid" style="margin-top:8px">${HOME_GRID.map(k => pcard(k)).join('')}</div></div>
   </div></div>${tabbar(0)}</div>`;

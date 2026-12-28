@@ -545,4 +545,33 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .e5 .nb>span:last-child{flex:none}
 .none{padding:24px 8px;text-align:center;font-size:14px;color:var(--n600)}
 
+/* ---------- 0.4.1 位置與 Figma 對齊 ---------- */
+.topbar .sb{top:8px}
+.topbar h1{top:50px}
+.ptabs button{padding-bottom:4px}
+.tabbar button svg{margin-top:7px;margin-bottom:-1px}
+.tabbar button.on::before{top:3px}
+.pick .pgo{position:absolute;inset:0;width:100%;border-radius:12px}
+.pick{cursor:pointer}
+.pick>:not(.pgo):not(.prs){pointer-events:none}
+.pick .prs{position:relative;max-height:72px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.pick .prs::-webkit-scrollbar{display:none}
+.pick .due svg,.pick .chev{color:var(--n600)}
+.sec-h{padding-left:4px}
+.sc .hd .chev{right:0}
+.sc .hd .st{right:32px}
+.sc .hd .tag,.stc .nm .tag{position:relative;top:2px}
+.sc .wait svg{color:var(--n900)}
+.bc .alt>span:last-child{position:relative;top:-8px}
+.inc .r>div{margin-bottom:19px}
+.orow+.orow{margin-top:-4px}
+.orow .tx{justify-content:flex-start;padding-top:2px}
+.det .itm>div{margin-bottom:17px}
+.det .kv{height:132px;padding:3px 16px 9px}
+.okc svg{stroke-width:1.5}
+.e6 .okc svg{stroke-width:1}
+.e5 .srch{height:40px}
+.det .stt.ship{margin-top:0}
+.b2 .chk{right:12px}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
