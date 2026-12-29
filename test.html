@@ -125,7 +125,7 @@ async function begin(i,more){
  let note='';
  try{
   if(i===0){if(!more)setApp(null);if(!more||!frame)await mount()}
-  else if(i===1){if(!allReady()){setApp(null);frame=null;note='第 1 題時已按過取件，開始前由系統重設'}if(!frame)await mount()}
+  else if(i===1){if(!allReady())note='第 1 題時已按過取件，開始前由系統重設';setApp(null);await mount()}
   else if(!frame||!atDone()){await toDone();note='開始前由系統帶到取件完成頁'}
  }catch(e){frame=null;$('run').hidden=true;$('page').hidden=false;goStep(D.step);$('page').insertAdjacentHTML('beforeend','<p id="err" role="alert">畫面沒有載入，請檢查網路後再按一次「開始」。</p>');return}
  D.snap=getApp();D.running=true;save();history.pushState({},'');$('cover').hidden=true;
@@ -181,7 +181,7 @@ function report(){
   if(t.note)L.push('備註：'+t.note);
   L.push(`頁面：${t.path.join(' → ')}`,`點了：${t.taps.join('、')||'沒有'}`);
  });
- L.push('',`最困惑：${D.q1}`,`想改：${D.q2}`,'',`SUS 原始：${D.sus.join(' ')}`,`SUS 換算：${conv(D.sus).join(' ')}`,`SUS 總分：${score(D.sus)}`);
+ L.push('',`最困惑：${D.q1.trim()||'（沒填）'}`,`想改：${D.q2.trim()||'（沒填）'}`,'',`SUS 原始：${D.sus.join(' ')}`,`SUS 換算：${conv(D.sus).join(' ')}`,`SUS 總分：${score(D.sus)}`);
  if(D.reload)L.push(`備註：操作途中重新載入 ${D.reload} 次`);
  return L.join('\n');
 }
@@ -203,7 +203,7 @@ const PAGE={
  ask:()=>`<h1>任務做完了，想聽你的感受</h1>
   <label class="f">剛才哪一步最讓你困惑？為什麼？<textarea id="q1">${esc(D.q1)}</textarea></label>
   <label class="f">如果可以改一個地方，你希望怎麼改？<textarea id="q2">${esc(D.q2)}</textarea></label>
-  <p>沒有的話就寫「沒有」。</p><p id="err" role="alert"></p><button class="main" data-next="ask">下一步</button>`,
+  <p>可以不填，直接按「下一步」。</p><p id="err" role="alert"></p><button class="main" data-next="ask">下一步</button>`,
  sus:()=>`<h1>最後 10 題</h1><p>照剛才的感覺選，沒有對錯。</p><div class="ends"><span>1 非常不同意</span><span>5 非常同意</span></div>
   ${SUS.map((q,i)=>`<fieldset><legend>${i+1}. ${q}</legend>${radios('s'+i,[1,2,3,4,5],D.sus[i])}</fieldset>`).join('')}
   <p id="err" role="alert"></p><button class="main" data-next="sus">填好了</button>`,
@@ -214,12 +214,12 @@ const canStore=()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeIt
 const CHECK={
  hi:()=>!canStore()?'這個瀏覽器不能儲存紀錄，請改用 Safari 或 Chrome 的一般視窗':!D.who.trim()?'請填年齡和職業':!D.use?'請選多常用超商取貨':!D.agree?'需要你同意才能開始':'',
  a0:()=>!D.ans.can?'請選今天拿不拿得到':!D.ans.day||!D.ans.shop?'還有題目沒選':'',
- ask:()=>!D.q1.trim()||!D.q2.trim()?'還有空格沒填':'',
+ ask:()=>'',
  sus:()=>{const m=D.sus.map((v,i)=>v?0:i+1).filter(Boolean);return m.length?'還沒填：第 '+m.join('、')+' 題':''}};
 document.addEventListener('input',e=>{const x=e.target;
  if(x.id==='agree')D.agree=x.checked;else if(['who','q1','q2'].includes(x.id))D[x.id]=x.value;
  else if(x.name==='day'||x.name==='shop')D.ans[x.name]=x.value;else if(x.name==='use')D.use=x.value;
- else if(x.name==='can')D.ans.can=x.value;else if(/^s\d$/.test(x.name))D.sus[+x.name[1]]=+x.value;save()});
+ else if(x.name==='can')D.ans.can=x.value;else if(/^s\d$/.test(x.name))D.sus[+x.name[1]]=+x.value;if($('err'))$('err').textContent='';save()});
 async function copy(){try{await navigator.clipboard.writeText(report());$('err').textContent='已複製，請貼到聊天室'}catch(e){getSelection().selectAllChildren($('out'));$('err').textContent='請長按下面的文字複製'}}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.begin)begin(+b.dataset.begin);
