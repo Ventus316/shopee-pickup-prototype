@@ -15,7 +15,7 @@ body{background:var(--l);color:var(--k);font:17px/1.6 "Noto Sans TC","PingFang T
 h1{font-size:24px;line-height:1.35;margin:0 0 14px}
 p{margin:0 0 14px}
 ul{padding-left:1.2em;margin:0 0 18px}li{margin:6px 0}
-.q{font-size:20px;background:#fff;border-radius:12px;padding:18px;margin:0 0 18px}
+.q{font-size:20px;background:#fff;border-radius:12px;padding:18px;margin:0 0 18px}.q ul{margin:4px 0 16px}.q ul:last-child{margin-bottom:0}
 button{font:inherit;min-height:44px;border-radius:24px;border:1.5px solid #888;background:#fff;color:var(--k);padding:6px 18px;cursor:pointer}
 .main{display:block;width:100%;min-height:52px;background:var(--o);border-color:var(--o);color:#fff;font-weight:700;margin:12px 0}
 .wide{display:block;width:100%;margin:12px 0}
@@ -26,6 +26,7 @@ textarea{min-height:88px}
 .agree{display:flex;gap:10px;align-items:center;min-height:44px;margin:0 0 8px}.agree input{width:22px;height:22px;flex:none}
 fieldset{border:0;margin:0 0 22px;padding:0}legend{padding:0;margin-bottom:8px}
 .opts{display:flex;gap:8px}.opts label{flex:1;position:relative}
+.col .opts{flex-direction:column}
 .opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
 .opts span{display:grid;place-items:center;min-height:46px;border:1.5px solid #888;border-radius:8px;background:#fff;text-align:center;padding:4px}
 .opts input:checked+span{background:var(--t);border-color:var(--t);color:#fff;font-weight:700}
@@ -35,9 +36,10 @@ fieldset{border:0;margin:0 0 22px;padding:0}legend{padding:0;margin-bottom:8px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:12px;padding:14px;font-size:14px;font-family:inherit;user-select:all}
 #run{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
 #bar{flex:none;display:flex;gap:10px;align-items:center;padding:6px 10px;border-bottom:2px solid var(--k)}
-#bar p{flex:1;margin:0;font-size:14px;line-height:1.4}
+#bq{flex:1;min-width:0;font-size:14px;line-height:1.4}#bq p{margin:0 0 2px;color:var(--g)}#bq ul{margin:0;font-weight:700;display:flex;flex-wrap:wrap;column-gap:1.6em}#bq li{margin:0}
 #bar div{flex:none;display:flex;flex-direction:column;gap:4px}
 #bar button{font-size:14px;padding:4px 12px}
+dialog{border:0;border-radius:16px;padding:24px;width:min(320px,calc(100vw - 32px));color:var(--k)}dialog::backdrop{background:rgba(0,0,0,.55)}
 #ok{background:var(--k);color:#fff;border-color:var(--k)}
 #stagebox{flex:1;min-height:0;position:relative}
 #cover{position:absolute;inset:0;display:grid;place-items:center;background:#fff}
@@ -48,22 +50,27 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;border-radius:12
 <body>
 <main id="page"></main>
 <div id="run" hidden>
-  <div id="bar"><p id="bq"></p><div><button id="ok">我做完了</button><button id="no">做不出來</button></div></div>
+  <div id="bar"><section id="bq"></section><div><button id="ok">我做完了</button><button id="no">做不出來</button></div></div>
   <div id="stagebox"><div id="holder"></div><div id="cover" role="status">準備中…</div></div>
 </div>
+<dialog id="dlg" aria-labelledby="dt" aria-describedby="dm"><h1 id="dt"></h1><p id="dm"></p><button class="main" id="dy"></button><button class="wide" id="dn"></button></dialog>
 <script>
 const PNO=(new URLSearchParams(location.search).get('p')||'').replace(/\D/g,'').slice(0,2),PN=PNO?'受試者 '+PNO:'受試者（未編號）';
-const APPKEY='shopee-pickup-figma-v1',KEY='shopee-selftest-2-'+PNO;
+const APPKEY='shopee-pickup-figma-v1',KEY='shopee-selftest-3-'+PNO;
 const getApp=()=>{try{return localStorage.getItem(APPKEY)}catch(e){return null}};
 const setApp=v=>{try{v===null?localStorage.removeItem(APPKEY):localStorage.setItem(APPKEY,v)}catch(e){}};
 const T=[
- {n:'查包裹',q:'你買了一支墨綠色保溫瓶，訂單末四碼 5307。今天拿得到嗎？預計哪天到哪家店？'},
- {n:'取件',q:'下班後你到了 7-11 信義公司門市，想把今天已經到的包裹全部領走。',hit:(r,x)=>r==='C3/s711'&&x.includes('3 件已取')},
- {n:'復原',q:'你剛按完取件，才發現店員少給了一件。請操作 App，讓店員能再核對那批包裹。',hit:(r,x)=>r==='C2/s711'&&x.includes('共 3 件')}];
+ {n:'查包裹',s:['你買了墨綠色保溫瓶','訂單末四碼 5307'],h:'請找出',q:['今天拿得到嗎？','預計哪天到？','到哪家店？']},
+ {n:'取件',s:['下班後','你到了 7-11 信義公司門市'],h:'要做的事',q:['把今天已經到的包裹全部領走'],hit:()=>picked3()},
+ {n:'復原',s:['你剛按完取件','發現店員少給了一件'],h:'要做的事',q:['操作 App，讓店員能再核對那批包裹'],hit:(r,x)=>r==='C2/s711'&&x.includes('共 3 件')}];
+const li=a=>`<ul>${a.map(v=>`<li>${v}</li>`).join('')}</ul>`;
+const atDone=()=>route()==='C3/s711'&&text().includes('3 件已取');
+const rem=()=>{try{const r=JSON.parse(getApp()).rem;return [r[4821],r[1093],r[7756]]}catch(e){return [true,true,true]}};
+const picked3=()=>rem().every(v=>!v),allReady=()=>rem().every(Boolean);
 const SUS=['我想我會願意經常使用這個 app','我覺得這個 app 過於複雜','我認為這個 app 很容易使用','我想我需要有人幫助才能使用這個 app','我覺得這個 app 的功能整合得很好','我覺得這個 app 有太多不一致的地方','我可以想像大部份的人很快就可以學會使用這個 app','我覺得這個 app 使用起來很麻煩','我很有自信能使用這個 app','我需要學會很多額外的資訊，才能使用這個 app'];
 const NAME={A1:'首頁',B1:'購買清單',B2:'選取件',C1:'推播',C2:'條碼',C3:'取件完成',D1:'通知',D2:'我的',D3:'運送中',D5:'待付款',D6:'待出貨',D7:'已完成',D8:'不成立',D9:'退貨退款',D10:'評價',D11:'訂單詳情',E1:'搜尋結果',E2:'商品頁',Q:'搜尋',CL:'聊聊',CH:'聊天室',CART:'購物車',F1:'商城',F2:'直播',W:'錢包',CP:'優惠券'};
 const STEPS=['hi','t0','a0','t1','t2','ask','sus','end'];
-const fresh=()=>({step:'hi',who:'',use:'',agree:false,at:'',reload:0,running:false,snap:null,t:T.map(()=>null),ans:{can:'',day:'',shop:''},q1:'',q2:'',q3:'',sus:Array(10).fill(0)});
+const fresh=()=>({step:'hi',who:'',use:'',agree:false,at:'',reload:0,running:false,snap:null,t:T.map(()=>null),ans:{can:'',day:'',shop:''},q1:'',q2:'',sus:Array(10).fill(0)});
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||!STEPS.includes(D.step))D=fresh();
 if(D.running){D.running=false;D.reload++;setApp(D.snap)}
@@ -111,29 +118,54 @@ async function toDone(){
  setApp(null);await mount();
  const press=async s=>{for(let k=0;k<60;k++){const b=frame.contentDocument.querySelector(s);if(b){b.click();return}await new Promise(r=>setTimeout(r,50))}throw new Error('準備失敗')};
  await press('.pgo');await press('[data-a="openB2"][data-s="s711"]');await press('[data-a="gen"]');await press('[data-a="picked"]');
- if(!T[1].hit(route(),text()))throw new Error('準備失敗');
+ if(!atDone())throw new Error('準備失敗');
 }
-const allReady=()=>{try{const r=JSON.parse(getApp()).rem;return r[4821]&&r[1093]&&r[7756]}catch(e){return true}};
-async function begin(i){
- $('page').hidden=true;$('run').hidden=false;$('cover').hidden=false;$('bq').textContent=(PNO?PNO+' 號｜':'')+T[i].q;$('ok').disabled=$('no').disabled=true;
+async function begin(i,more){
+ $('page').hidden=true;$('run').hidden=false;$('cover').hidden=false;$('bq').innerHTML=`<p>${PNO?PNO+' 號｜':''}${T[i].s.join('，')}</p>${li(T[i].q)}`;$('ok').disabled=$('no').disabled=true;
  let note='';
  try{
-  if(i===0){setApp(null);await mount()}
+  if(i===0){if(!more)setApp(null);if(!more||!frame)await mount()}
   else if(i===1){if(!allReady()){setApp(null);frame=null;note='第 1 題時已按過取件，開始前由系統重設'}if(!frame)await mount()}
-  else if(!frame||!T[1].hit(route(),text())){await toDone();note='開始前由系統帶到取件完成頁'}
+  else if(!frame||!atDone()){await toDone();note='開始前由系統帶到取件完成頁'}
  }catch(e){frame=null;$('run').hidden=true;$('page').hidden=false;goStep(D.step);$('page').insertAdjacentHTML('beforeend','<p id="err" role="alert">畫面沒有載入，請檢查網路後再按一次「開始」。</p>');return}
  D.snap=getApp();D.running=true;save();history.pushState({},'');$('cover').hidden=true;
- live={i,start:Date.now(),taps:[],path:[],hit:null,away:0,note};watch();$('ok').disabled=$('no').disabled=false;
+ live={i,start:Date.now(),taps:[],path:[],hit:null,away:0,note,tries:0};if(more)Object.assign(live,{wrong:more.wrong,start:Date.now()-more.sec*1000,taps:more.taps,path:more.path,away:more.away,tries:more.tries});watch();$('ok').disabled=$('no').disabled=false;
 }
 function finish(gave){
  if(!live)return;
- D.t[live.i]={sec:Math.round((Date.now()-live.start)/1000),hit:live.hit,gave,taps:live.taps,path:live.path,away:live.away,note:live.note};
- const i=live.i;live=null;D.running=false;$('run').hidden=true;$('page').hidden=false;goStep(['a0','t2','ask'][i]);
+ D.t[live.i]={sec:Math.round((Date.now()-live.start)/1000),hit:live.hit,gave,taps:live.taps,path:live.path,away:live.away,note:live.note,tries:live.tries,wrong:live.wrong};
+ const i=live.i;live=null;D.running=false;$('run').hidden=true;$('page').hidden=false;goStep(i===0&&gave?'t1':['a0','t2','ask'][i]);
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&live)live.away++});
-$('ok').onclick=()=>finish(false);$('no').onclick=()=>finish(true);
+/* 做對或做錯都彈窗；做錯時暫停計時，可以回去繼續做 */
+function pop(title,msg,yes,no){
+ return new Promise(done=>{const d=$('dlg');$('dt').textContent=title;$('dm').textContent=msg;$('dy').textContent=yes;$('dn').textContent=no||'';$('dn').hidden=!no;
+  $('dy').onclick=()=>{d.close();done(true)};$('dn').onclick=()=>{d.close();done(false)};d.showModal()});
+}
+$('dlg').addEventListener('cancel',e=>e.preventDefault());
+const good=i=>pop('做對了！',`第 ${i+1} 題完成。`,i<2?'下一題':'去填問卷');
+$('ok').onclick=async()=>{
+ if(!live||$('dlg').open)return;const i=live.i;
+ if(i===0)return finish(false);
+ const t=Date.now();
+ if(i===1?picked3():T[2].hit(route(),text())&&allReady()){await good(i);live.start+=Date.now()-t;return finish(false)}
+ live.tries++;const again=await pop('還沒完成','這一題還沒做好，要回去繼續做嗎？','回去繼續做','跳過這題');
+ live.start+=Date.now()-t;
+ if(!again)return finish(true);
+ // 第 3 題離開取件完成頁後就沒有復原按鈕，重試時帶回那一頁
+ if(i===2&&!atDone()){const keep=live,t2=Date.now();live=null;$('cover').hidden=false;$('ok').disabled=$('no').disabled=true;
+  for(;;){try{await toDone();break}catch(e){await pop('畫面沒有載入','請檢查網路，再試一次。','再試一次')}}
+  keep.note=(keep.note?keep.note+'；':'')+'重試時由系統帶回取件完成頁';keep.start+=Date.now()-t2;live=keep;$('cover').hidden=true;$('ok').disabled=$('no').disabled=false;watch()}
+};
+async function answer(){
+ if(right()){await good(0);return goStep('t1')}
+ D.t[0].tries++;(D.t[0].wrong=D.t[0].wrong||[]).push(`${D.ans.can}／${D.ans.day}／${D.ans.shop}`);save();
+ if(await pop('答案不太對','要回去再看一次嗎？','回去再看','跳過這題')){D.ans={can:'',day:'',shop:''};return begin(0,D.t[0])}
+ D.t[0].gave=true;goStep('t1');
+}
+$('no').onclick=()=>finish(true);
 
-const right=()=>D.ans.can==='還不行'&&/12\s*[\/月.\-]\s*0?3(?!\d)/.test(D.ans.day)&&/全家/.test(D.ans.shop)&&/永和/.test(D.ans.shop);
+const right=()=>D.ans.can==='還不行'&&D.ans.day==='12/03'&&D.ans.shop==='全家 永和住家門市';
 const conv=s=>s.map((v,i)=>i%2===0?v-1:5-v);
 const score=s=>conv(s).reduce((a,b)=>a+b,0)*2.5;
 function report(){
@@ -141,18 +173,20 @@ function report(){
  const L=['【取件介面試用結果】'+PN,`時間：${D.at}`,`年齡和職業：${D.who}`,`蝦皮超商取貨：${D.use}`,`設備：${dev}`,`同意錄影與使用：${D.agree?'是':'否'}`];
  D.t.forEach((t,i)=>{
   if(!t)return;
-  const res=i===0?(t.gave?'自己按做不出來':'自己按做完')+`；答案${right()?'正確':'要核對'}`:(t.hit!==null?`有到完成畫面（第 ${t.hit} 秒）`:'沒到完成畫面')+`；自己按${t.gave?'做不出來':'做完'}`;
-  L.push('',`任務 ${i+1} ${T[i].n}：${res}`,`總秒數：${t.sec}　點擊：${t.taps.length} 次${t.away?`　中途離開：${t.away} 次`:''}`);
-  if(i===0)L.push(`回答：${D.ans.can}／${D.ans.day}／${D.ans.shop}`);
+  const ok=i===0?!t.gave&&right():!t.gave&&t.hit!==null;
+  const res=ok?(t.tries?`做對，之前按錯 ${t.tries} 次完成`:'第一次就做對'):'沒完成'+(t.tries?`，按錯 ${t.tries} 次完成`:'');
+  L.push('',`任務 ${i+1} ${T[i].n}：${res}`,`總秒數：${t.sec}${t.hit!==null?`（第 ${t.hit} 秒做到）`:''}　點擊：${t.taps.length} 次${t.away?`　中途離開：${t.away} 次`:''}`);
+  if(i===0)L.push(`回答：${D.ans.can||'沒作答'}／${D.ans.day||'沒作答'}／${D.ans.shop||'沒作答'}`);
+  if(t.wrong)L.push(`答錯紀錄：${t.wrong.join('；')}`);
   if(t.note)L.push('備註：'+t.note);
   L.push(`頁面：${t.path.join(' → ')}`,`點了：${t.taps.join('、')||'沒有'}`);
  });
- L.push('',`最困惑：${D.q1}`,`想改：${D.q2}`,`有沒有求助：${D.q3}`,'',`SUS 原始：${D.sus.join(' ')}`,`SUS 換算：${conv(D.sus).join(' ')}`,`SUS 總分：${score(D.sus)}`);
+ L.push('',`最困惑：${D.q1}`,`想改：${D.q2}`,'',`SUS 原始：${D.sus.join(' ')}`,`SUS 換算：${conv(D.sus).join(' ')}`,`SUS 總分：${score(D.sus)}`);
  if(D.reload)L.push(`備註：操作途中重新載入 ${D.reload} 次`);
  return L.join('\n');
 }
 
-const intro=i=>`<h1>第 ${i+1} 題，共 3 題</h1><div class="q">${T[i].q}</div><p>操作時題目會留在畫面上方。</p><p>做完按「我做完了」。找不到也沒關係，按「做不出來」。</p><button class="main" data-begin="${i}">開始</button>`;
+const intro=i=>`<h1>第 ${i+1} 題，共 3 題</h1><div class="q"><b>情況</b>${li(T[i].s)}<b>${T[i].h}</b>${li(T[i].q)}</div><p>操作時題目會留在畫面上方。</p><p>做完按「我做完了」，會告訴你有沒有做對。真的找不到，就按「做不出來」。</p><button class="main" data-begin="${i}">開始</button>`;
 const PAGE={
  hi:()=>`<p>${PN}</p><h1>請你試用一個取件介面</h1><p>大約 10 分鐘：做 3 個小任務，再填問卷。</p>
   <ul><li>測的是介面，不是測你。</li><li>請自己操作，不要問別人怎麼按。</li><li>請假裝今天是 12 月 1 日。</li><li>這是練習用畫面，不會真的下單或取件。需要店員做的事，就當作他已經做好了。</li><li>不要按手機的返回鍵，用畫面裡的按鈕就好。</li></ul>
@@ -162,15 +196,13 @@ const PAGE={
   <label class="agree"><input type="checkbox" id="agree"${D.agree?' checked':''}><span>我同意錄下操作畫面，並把影片和回答用在課堂作業</span></label>
   <p id="err" role="alert"></p><button class="main" data-next="hi">已開始錄影，下一步</button>`,
  t0:()=>intro(0),t1:()=>intro(1),t2:()=>intro(2),
- a0:()=>`<h1>第 1 題的答案</h1><p>不知道就寫「不知道」。</p>
-  <fieldset><legend>今天拿得到嗎？</legend>${radios('can',['可以','還不行','不知道'],D.ans.can)}</fieldset>
-  <label class="f">預計哪天到？<input type="text" id="day" value="${esc(D.ans.day)}"></label>
-  <label class="f">到哪家店？<input type="text" id="shop" value="${esc(D.ans.shop)}"></label>
-  <p id="err" role="alert"></p><button class="main" data-next="a0">下一題</button>`,
+ a0:()=>`<h1>第 1 題的答案</h1>  <fieldset><legend>今天拿得到嗎？</legend>${radios('can',['可以','還不行','不知道'],D.ans.can)}</fieldset>
+  <fieldset><legend>預計哪天到？</legend>${radios('day',['12/03','12/05','12/06','不知道'],D.ans.day)}</fieldset>
+  <fieldset class="col"><legend>到哪家店？</legend>${radios('shop',['7-11 信義公司門市','全家 永和住家門市','萊爾富 信義店','不知道'],D.ans.shop)}</fieldset>
+  <p id="err" role="alert"></p><button class="main" data-next="a0">送出答案</button>`,
  ask:()=>`<h1>任務做完了，想聽你的感受</h1>
   <label class="f">剛才哪一步最讓你困惑？為什麼？<textarea id="q1">${esc(D.q1)}</textarea></label>
   <label class="f">如果可以改一個地方，你希望怎麼改？<textarea id="q2">${esc(D.q2)}</textarea></label>
-  <label class="f">有沒有問別人或請人幫忙？哪一題？<textarea id="q3">${esc(D.q3)}</textarea></label>
   <p>沒有的話就寫「沒有」。</p><p id="err" role="alert"></p><button class="main" data-next="ask">下一步</button>`,
  sus:()=>`<h1>最後 10 題</h1><p>照剛才的感覺選，沒有對錯。</p><div class="ends"><span>1 非常不同意</span><span>5 非常同意</span></div>
   ${SUS.map((q,i)=>`<fieldset><legend>${i+1}. ${q}</legend>${radios('s'+i,[1,2,3,4,5],D.sus[i])}</fieldset>`).join('')}
@@ -178,21 +210,23 @@ const PAGE={
  end:()=>`<h1>完成了，謝謝你！</h1><p>1. 停止螢幕錄影。<br>2. 把下面的結果傳給請你幫忙的人。<br>3. 把錄影檔也傳過去。</p>
   <button class="main" id="share">傳送結果</button><button class="wide" id="copy">複製結果</button><p id="err" role="status"></p><pre id="out">${esc(report())}</pre><button class="wide" id="again">換下一位</button>`};
 function goStep(s){D.step=s;save();$('page').innerHTML=PAGE[s]();scrollTo(0,0)}
+const canStore=()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');return true}catch(e){return false}};
 const CHECK={
- hi:()=>!D.who.trim()?'請填年齡和職業':!D.use?'請選多常用超商取貨':!D.agree?'需要你同意才能開始':'',
- a0:()=>!D.ans.can?'請選今天拿不拿得到':!D.ans.day.trim()||!D.ans.shop.trim()?'還有空格沒填':'',
- ask:()=>!D.q1.trim()||!D.q2.trim()||!D.q3.trim()?'還有空格沒填':'',
+ hi:()=>!canStore()?'這個瀏覽器不能儲存紀錄，請改用 Safari 或 Chrome 的一般視窗':!D.who.trim()?'請填年齡和職業':!D.use?'請選多常用超商取貨':!D.agree?'需要你同意才能開始':'',
+ a0:()=>!D.ans.can?'請選今天拿不拿得到':!D.ans.day||!D.ans.shop?'還有題目沒選':'',
+ ask:()=>!D.q1.trim()||!D.q2.trim()?'還有空格沒填':'',
  sus:()=>{const m=D.sus.map((v,i)=>v?0:i+1).filter(Boolean);return m.length?'還沒填：第 '+m.join('、')+' 題':''}};
 document.addEventListener('input',e=>{const x=e.target;
- if(x.id==='agree')D.agree=x.checked;else if(['who','q1','q2','q3'].includes(x.id))D[x.id]=x.value;
- else if(x.id==='day'||x.id==='shop')D.ans[x.id]=x.value;else if(x.name==='use')D.use=x.value;
+ if(x.id==='agree')D.agree=x.checked;else if(['who','q1','q2'].includes(x.id))D[x.id]=x.value;
+ else if(x.name==='day'||x.name==='shop')D.ans[x.name]=x.value;else if(x.name==='use')D.use=x.value;
  else if(x.name==='can')D.ans.can=x.value;else if(/^s\d$/.test(x.name))D.sus[+x.name[1]]=+x.value;save()});
 async function copy(){try{await navigator.clipboard.writeText(report());$('err').textContent='已複製，請貼到聊天室'}catch(e){getSelection().selectAllChildren($('out'));$('err').textContent='請長按下面的文字複製'}}
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.begin)begin(+b.dataset.begin);
  else if(b.dataset.next){const s=b.dataset.next,m=CHECK[s]();if(m){$('err').textContent=m;return}
   if(s==='hi'){D.at=new Date().toLocaleString('zh-TW',{hour12:false})}
-  goStep({hi:'t0',a0:'t1',ask:'sus',sus:'end'}[s])}
+  if(s==='a0')return answer();
+  goStep({hi:'t0',ask:'sus',sus:'end'}[s])}
  else if(b.id==='share'){if(!navigator.share)return copy();try{await navigator.share({text:report()})}catch(x){if(x.name!=='AbortError')copy()}}
  else if(b.id==='copy')copy();
  else if(b.id==='again'&&confirm('結果傳出去了嗎？換下一位會清掉這份結果。')){setApp(null);$('holder').innerHTML='';frame=null;D=fresh();goStep('hi')}
