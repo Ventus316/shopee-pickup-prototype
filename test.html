@@ -225,7 +225,7 @@ const PAGE={
   ${SUS.map((q,i)=>`<fieldset><legend>${i+1}. ${q}</legend>${radios('s'+i,[1,2,3,4,5],D.sus[i])}</fieldset>`).join('')}
   <p id="err" role="alert"></p><button class="main" data-next="sus">填好了</button>`,
  end:()=>`<h1>完成了，謝謝你！</h1><p>1. 停止螢幕錄影。<br>2. 按「傳送結果」，傳給請你幫忙的人。<br>3. 把錄影檔也傳過去。</p>
-  <button class="main" id="share">傳送結果</button><p id="err" role="status"></p><pre id="out" hidden>${esc(report())}</pre>`};
+  <button class="main" id="share">傳送結果</button><p id="err" role="status"></p><pre id="out" hidden>${esc(report())}</pre><button class="wide" id="again">換下一位</button>`};
 function goStep(s){D.step=s;save();$('page').innerHTML=PAGE[s]();scrollTo(0,0)}
 const canStore=()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');return true}catch(e){return false}};
 const CHECK={
@@ -244,6 +244,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   if(s==='a0')return answer();
   goStep({hi:'t0',sus:'end'}[s])}
  else if(b.id==='share'){if(!navigator.share)return copy();try{await navigator.share({text:report()})}catch(x){if(x.name!=='AbortError')copy()}}
+ else if(b.id==='again'&&await pop('要換下一位嗎？','請先確認結果已經傳出去。換下一位會清掉這份結果。','換下一位','先不要')){setApp(null);$('holder').innerHTML='';frame=null;D=fresh();goStep('hi')}
 });
 goStep(D.step);
 $('tap').hidden=!CANFULL;$('tap').onclick=()=>{$('tap').hidden=true};
