@@ -72,7 +72,7 @@ const picked3=()=>rem().every(v=>!v),allReady=()=>rem().every(Boolean);
 const SUS=['我想我會願意經常使用這個 app','我覺得這個 app 過於複雜','我認為這個 app 很容易使用','我想我需要有人幫助才能使用這個 app','我覺得這個 app 的功能整合得很好','我覺得這個 app 有太多不一致的地方','我可以想像大部份的人很快就可以學會使用這個 app','我覺得這個 app 使用起來很麻煩','我很有自信能使用這個 app','我需要學會很多額外的資訊，才能使用這個 app'];
 const NAME={A1:'首頁',B1:'購買清單',B2:'選取件',C1:'推播',C2:'條碼',C3:'取件完成',D1:'通知',D2:'我的',D3:'運送中',D5:'待付款',D6:'待出貨',D7:'已完成',D8:'不成立',D9:'退貨退款',D10:'評價',D11:'訂單詳情',E1:'搜尋結果',E2:'商品頁',Q:'搜尋',CL:'聊聊',CH:'聊天室',CART:'購物車',F1:'商城',F2:'直播',W:'錢包',CP:'優惠券'};
 const STEPS=['hi','t0','a0','t1','t2','ask','sus','end'];
-const fresh=()=>({step:'hi',who:'',use:'',agree:false,at:'',reload:0,running:false,snap:null,t:T.map(()=>null),ans:{can:'',day:'',shop:''},q1:'',q2:'',sus:Array(10).fill(0)});
+const fresh=()=>({step:'hi',use:'',agree:false,at:'',reload:0,running:false,snap:null,t:T.map(()=>null),ans:{can:'',day:'',shop:''},q1:'',q2:'',sus:Array(10).fill(0)});
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!D||!STEPS.includes(D.step))D=fresh();
 if(D.running){D.running=false;D.reload++;setApp(D.snap)}
@@ -178,7 +178,7 @@ const conv=s=>s.map((v,i)=>i%2===0?v-1:5-v);
 const score=s=>conv(s).reduce((a,b)=>a+b,0)*2.5;
 function report(){
  const ua=navigator.userAgent,dev=/iPhone|iPad/.test(ua)?'iPhone／iPad':/Android/.test(ua)?'Android':'電腦';
- const L=['【取件介面試用結果】'+PN,`時間：${D.at}`,`年齡和職業：${D.who}`,`蝦皮超商取貨：${D.use}`,`設備：${dev}`,`同意錄影與使用：${D.agree?'是':'否'}`];
+ const L=['【取件介面試用結果】'+PN,`時間：${D.at}`,`蝦皮超商取貨：${D.use}`,`設備：${dev}`,`同意錄影與使用：${D.agree?'是':'否'}`];
  D.t.forEach((t,i)=>{
   if(!t)return;
   const ok=i===0?!t.gave&&right():!t.gave&&t.hit!==null;
@@ -199,7 +199,6 @@ const PAGE={
  hi:()=>`<p>${PN}</p><h1>請你試用一個取件介面</h1><p>大約 10 分鐘：做 3 個小任務，再填問卷。</p>
   <ul><li>測的是介面，不是測你。</li><li>請自己操作，不要問別人怎麼按。</li><li>請假裝今天是 12 月 1 日。</li><li>這是練習用畫面，不會真的下單或取件。需要店員做的事，就當作他已經做好了。</li><li>不要按手機的返回鍵，用畫面裡的按鈕就好。</li></ul>
   <p><b>請先打開手機的螢幕錄影</b>，再回到這一頁。畫面上的藍色圓圈是你點的位置。</p>
-  <label class="f">年齡和職業<input type="text" id="who" placeholder="例：22 歲，學生" value="${esc(D.who)}"></label>
   <fieldset><legend>你多常用蝦皮超商取貨？</legend>${radios('use',['常用','偶爾','沒用過'],D.use)}</fieldset>
   <label class="agree"><input type="checkbox" id="agree"${D.agree?' checked':''}><span>我同意錄下操作畫面，並把影片和回答用在課堂作業</span></label>
   <p id="err" role="alert"></p><button class="main" data-next="hi">已開始錄影，下一步</button>`,
@@ -220,12 +219,12 @@ const PAGE={
 function goStep(s){if(s==='end')unfull();D.step=s;save();$('page').innerHTML=PAGE[s]();scrollTo(0,0)}
 const canStore=()=>{try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t');return true}catch(e){return false}};
 const CHECK={
- hi:()=>!canStore()?'這個瀏覽器不能儲存紀錄，請改用 Safari 或 Chrome 的一般視窗':!D.who.trim()?'請填年齡和職業':!D.use?'請選多常用超商取貨':!D.agree?'需要你同意才能開始':'',
+ hi:()=>!canStore()?'這個瀏覽器不能儲存紀錄，請改用 Safari 或 Chrome 的一般視窗':!D.use?'請選多常用超商取貨':!D.agree?'需要你同意才能開始':'',
  a0:()=>!D.ans.can?'請選今天拿不拿得到':!D.ans.day||!D.ans.shop?'還有題目沒選':'',
  ask:()=>'',
  sus:()=>{const m=D.sus.map((v,i)=>v?0:i+1).filter(Boolean);return m.length?'還沒填：第 '+m.join('、')+' 題':''}};
 document.addEventListener('input',e=>{const x=e.target;
- if(x.id==='agree')D.agree=x.checked;else if(['who','q1','q2'].includes(x.id))D[x.id]=x.value;
+ if(x.id==='agree')D.agree=x.checked;else if(['q1','q2'].includes(x.id))D[x.id]=x.value;
  else if(x.name==='day'||x.name==='shop')D.ans[x.name]=x.value;else if(x.name==='use')D.use=x.value;
  else if(x.name==='can')D.ans.can=x.value;else if(/^s\d$/.test(x.name))D.sus[+x.name[1]]=+x.value;if($('err'))$('err').textContent='';save()});
 async function copy(){try{await navigator.clipboard.writeText(report());$('err').textContent='已複製，請貼到聊天室'}catch(e){getSelection().selectAllChildren($('out'));$('err').textContent='請長按下面的文字複製'}}
