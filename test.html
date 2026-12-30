@@ -61,8 +61,9 @@ const getApp=()=>{try{return localStorage.getItem(APPKEY)}catch(e){return null}}
 const setApp=v=>{try{v===null?localStorage.removeItem(APPKEY):localStorage.setItem(APPKEY,v)}catch(e){}};
 const T=[
  {n:'查包裹',s:['你買了墨綠色保溫瓶','訂單末四碼 5307'],h:'請找出',q:['今天拿得到嗎？','預計哪天到？','到哪家店？']},
- {n:'取件',s:['下班後','你到了 7-11 信義公司門市'],h:'要在 App 做的事',q:['叫出取件條碼，要能一次領走這家店今天全部的包裹','假裝店員掃完，包裹都給你了','在 App 上確認你全部拿到了'],w:'你在 7-11 信義公司門市',b:['叫出條碼，一次領全部包裹','拿到後，在 App 上確認'],hit:()=>picked3()},
- {n:'復原',s:['你剛按完，確認全部拿到','才發現店員少給一件','店員說要再掃一次剛才的條碼'],h:'要在 App 做的事',q:['讓剛才的取件條碼再出現，給店員掃'],w:'店員少給一件，要再掃一次',b:['讓剛才的條碼再出現'],hit:(r,x)=>r==='C2/s711'&&x.includes('共 3 件')}];
+ {n:'取件',s:['下班後','你到了 7-11 信義公司門市'],h:'要在 App 做的事',q:['叫出取件條碼，要能一次領走這家店今天全部的包裹'],w:'你在 7-11 信義公司門市',b:['叫出條碼，一次領走今天全部的包裹'],hit:(r,x)=>code3(r,x)||picked3()},
+ {n:'復原',s:['App 已經顯示「取件完成」','但店員說剛才沒刷到，要再刷一次'],h:'要在 App 做的事',q:['讓剛才的取件條碼再出現'],w:'店員沒刷到，要再刷一次',b:['讓剛才的取件條碼再出現'],hit:(r,x)=>code3(r,x)}];
+const code3=(r,x)=>r==='C2/s711'&&x.includes('共 3 件');
 const li=a=>`<ul>${a.map(v=>`<li>${v}</li>`).join('')}</ul>`;
 const atDone=()=>route()==='C3/s711'&&text().includes('3 件已取');
 const rem=()=>{try{const r=JSON.parse(getApp()).rem;return [r[4821],r[1093],r[7756]]}catch(e){return [true,true,true]}};
@@ -169,7 +170,7 @@ $('ok').onclick=async()=>{
  if(!live||$('dlg').open)return;const i=live.i;
  if(i===0)return finish(false);
  const t=Date.now();
- if(i===1?picked3():T[2].hit(route(),text())&&allReady()){await good(i);live.start+=Date.now()-t;return finish(false)}
+ if(T[i].hit(route(),text())&&(i===1||allReady())){await good(i);live.start+=Date.now()-t;return finish(false)}
  live.tries++;const again=await pop('還沒完成','這一題還沒做好，要回去繼續做嗎？','回去繼續做','跳過這題');
  live.start+=Date.now()-t;
  if(!again)return finish(true);
