@@ -6,15 +6,24 @@ import { ICONS, P, STORES, ORD, READY, SHIP, PENDING, DONE, REVIEWS, HOME_GRID, 
 const app = document.getElementById('app');
 const KEY = 'shopee-pickup-figma-v1';
 
-/* ========== 狀態（對應 Figma 變數：rem* 待取、got* 勾選、bk_* 備份；其餘為網頁加做的狀態） ========== */
-const fresh = () => ({ rem: { 4821: true, 1093: true, 7756: true, 3388: true }, sel: {}, bk: null, open: {}, qr: {}, buy: {}, store: 's711',
+/* ========== 狀態（對應 Figma 變數：rem* 待取、got* 勾選、bk_* 備份（這裡用 last：每家門市最近取走的一批）；其餘為網頁加做的狀態） ========== */
+const fresh = () => ({ rem: { 4821: true, 1093: true, 7756: true, 3388: true }, sel: {}, last: {}, open: {}, qr: {}, buy: {}, store: 's711',
   hist: [], cart: [], like: {}, chat: {}, read: {}, nseg: 0, rv: {}, rtab: 0, coins: 1280, coinLog: [], cpn: {}, tags: {}, favs: [], orders: [] });
 let S = load();
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.rem) return Object.assign(fresh(), s); } catch (e) {} return fresh(); }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
 const ready = s => (READY[s] || []).filter(id => S.rem[id]);
-const chosen = s => (READY[s] || []).filter(id => S.sel[s] && S.sel[s][id]);
+// 已取走的不算進勾選
+const chosen = s => ready(s).filter(id => S.sel[s] && S.sel[s][id]);
+const lastOf = s => S.last[s] || [];
+// 條碼跟著勾選的組合變：1 件用那件自己的，全選用門市統一條碼，其餘依訂單末碼算出
+function codeOf(s, ids) {
+  if (ids.length === 1) return { code: ORD[ids[0]].code, ver: ids[0].slice(1), seed: ids[0] };
+  if (ids.length === READY[s].length) return { code: STORES[s].code, ver: STORES[s].ver, seed: s };
+  const k = String(ids.reduce((a, id) => a + +id, 0) % 10000).padStart(4, '0');
+  return { code: `SP 2026 1201 ${k} ${[...k].reduce((a, c) => a + +c, 0) % 10}`, ver: k.slice(1), seed: k };
+}
 const pickN = () => ready('s711').length + ready('sfm').length;
 const dueS = () => ready('s711').length ? '期限剩 4 天' : '期限剩 5 天';
 const buyOf = p => S.buy[p] || (S.buy[p] = { c: 0, k: P[p].capDefault || 0, q: 1 });
@@ -95,7 +104,7 @@ V.A1 = () => {
     <div class="pick" data-go="B1"><button class="pgo" data-go="B1" aria-label="${n} 件可取貨，查看購買清單"></button>
       <span class="ib">${ic('store')}</span><span class="tt">${n} 件可取貨</span>
       ${n ? `<span class="due">${ic('clock', 'i18')}${dueS()}</span>` : ''}${ic('right', 'chev')}<span class="line"></span>
-      <div class="prs" tabindex="0" role="group" aria-label="各門市包裹">${row('s711', l711, '7-11 信義公司門市')}${row('sfm', lH, '全家 永和住家門市')}${row('shl', false, '萊爾富 信義店')}</div>
+      <div class="prs" role="group" aria-label="各門市包裹">${row('s711', l711, '7-11 信義公司門市')}${row('sfm', lH, '全家 永和住家門市')}${row('shl', false, '萊爾富 信義店')}</div>
     </div>
     <div><div class="sec-h"><b>每日新發現</b><button data-go="E1/${ALLKW}">看更多 ›</button></div>
     <div class="grid" style="margin-top:8px">${HOME_GRID.map(k => pcard(k)).join('')}</div></div>
@@ -135,10 +144,10 @@ V.B2 = s => {
 
 // C2 統一條碼
 V.C2 = s => {
-  const st = STORES[s], ids = chosen(s), n = ids.length, isQR = !!S.qr[s];
+  const st = STORES[s], ids = chosen(s), n = ids.length, isQR = !!S.qr[s], c = codeOf(s, ids);
   const card = `<button class="bc" data-a="qr" data-s="${s}" aria-label="${isQR ? '改回條碼' : '改用 QR Code'}"><span class="nm">${st.n}</span><span class="once">一次取 ${n} 件</span>
-    ${isQR ? qr(st.code) : bars(s)}<span class="code">${st.code}</span><span class="ln"></span>
-    <span class="alt">${isQR ? `<span class="mini">${bars(s, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${st.ver}</span></span></span></button>`;
+    ${isQR ? qr(c.code) : bars(c.seed)}<span class="code">${c.code}</span><span class="ln"></span>
+    <span class="alt">${isQR ? `<span class="mini">${bars(c.seed, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${c.ver}</span></span></span></button>`;
   const inc = `<section class="inc"><div class="hr"><div class="l">這個條碼包含<b>共 ${n} 件</b></div><button data-a="regen" data-s="${s}">${ic('left', 'i18')}重新勾選</button></div>
     ${ids.map(id => `<div class="r">${img(ORD[id].img, 64)}<div><div class="row-n">${ORD[id].n}</div><div class="row-s">${ORD[id].spec}｜訂單末碼 ${id}</div></div></div>`).join('')}</section>`;
   return `<div class="scr">${topbar('統一條碼')}${ptabs('B1')}<div class="body"><div class="c2">${card}${inc}</div></div>
@@ -157,19 +166,19 @@ V.C4 = id => {
 
 // C3 取件完成（返回鍵回購買清單，不回已失效的條碼）
 V.C3 = s => {
-  const ids = chosen(s), n = ids.length;
+  const ids = lastOf(s), n = ids.length;
   return `<div class="scr white">${topbar('取件完成', false, 'toB1')}${ptabs('D7')}<div class="body"><div class="c3">
   <div class="okc">${ic('checkCircle', '', 'width:44px;height:44px')}</div><h2>取件完成</h2><div class="s">${n} 件已取，訂單已完成</div>
-  <div class="col"><button class="btn out" data-a="undo">${ic('left', 'i18')}按錯了？回條碼</button>
+  <div class="col"><button class="btn out" data-a="undo" data-s="${s}">${ic('left', 'i18')}按錯了？回條碼</button>
   <div class="done">${ids.map(id => `<div class="r">${img(ORD[id].img, 46)}${ORD[id].n}${ic('check')}</div>`).join('')}</div>
-  <div class="rev">${ic('star')}<b>評價這 ${n} 件商品</b><span>完成評價可得 15 蝦幣</span></div>
+  <div class="rev">${ic('star')}<b>評價這 ${n} 件商品</b><span>完成評價可得 ${n * 5} 蝦幣</span></div>
   <button class="btn" data-go="D10">去評價</button></div></div></div>${tabbar(4)}</div>`;
 };
 
 // C1 推播通知（鎖定畫面）
 V.C1 = () => {
   const nt = (top, s, k, when, t1, t2) => `<button class="nt" style="top:${top}px" data-a="notif" data-s="${s}" data-read="${k}"><span class="lg">${ic('mall', 'i18')}</span><span class="an">蝦皮購物</span><span class="when">${when}</span><b>${t1}</b><span class="t2">${t2}</span></button>`;
-  return `<div class="lock">${sb()}<div class="date">12 月 1 日 星期二</div><div class="time">18:32</div>
+  return `<div class="lock"><div class="date">12 月 1 日 星期二</div><div class="time">18:32</div>
   ${nt(300, 's711', 'n1', '現在', '3 件包裹已到 7-11 信義公司門市', '點開確認取件｜12/05 前取件')}
   ${nt(432, 'sfm', 'n2', '昨天', '1 件包裹已到 全家 永和住家門市', '點開確認取件｜12/06 前取件')}
   <button class="old" data-hint="原型只示範蝦皮通知"><b>LINE</b><div>媽媽：晚上回來吃飯嗎？</div></button><button class="unl" data-tab="A1">向上滑動以解鎖</button></div>`;
@@ -235,9 +244,9 @@ V.D4 = () => {
   <button class="addst" data-go="E5/fav">${ic('plus')}新增常用門市（學校等）</button></div></div>${tabbar(4)}</div>`;
 };
 
-// D10 我的評價（待評價／已評價，可評分）
+// D10 我的評價（待評價只列已取件的／已評價，可評分）
 V.D10 = () => {
-  const list = REVIEWS.map((r, i) => [r, i]).filter(([, i]) => S.rtab ? S.rv[i] : !S.rv[i]);
+  const list = REVIEWS.map((r, i) => [r, i]).filter(([r, i]) => S.rtab ? S.rv[i] : !S.rv[i] && ['picked', 'done'].includes(ostate(r[2].slice(-4))));
   const stars = n => `<span class="rst" aria-label="${n} 顆星">${ic('star', '', 'width:14px;height:14px').repeat(n)}</span>`;
   const row = ([[n, im, sub], i]) => `<div class="rv">${img(im, 64)}<span class="row-n">${n}</span><span class="row-s">${sub}</span>${S.rtab ? `${stars(S.rv[i])}<span class="coin" style="left:240px">已得 5 蝦幣</span>` : `<button class="rb" style="line-height:41px" data-a="ov" data-k="rate" data-i="${i}">評價</button><span class="coin">可得 5 蝦幣</span>`}</div>`;
   return `<div class="scr">${topbar('我的評價')}<div class="subtabs" role="tablist">${['待評價', '已評價'].map((t, i) => `<button role="tab" aria-selected="${S.rtab === i}" class="${S.rtab === i ? 'on' : ''}" data-a="rtab" data-i="${i}">${t}</button>`).join('')}<i style="--k:${S.rtab}"></i></div><div class="body"><div class="rvl">
@@ -452,8 +461,9 @@ const top = () => stack[stack.length - 1];
 function render() {
   let r = top();
   if (!valid(r)) { r = stack[stack.length - 1] = 'A1'; history.replaceState({}, '', '#A1'); }
-  // 已取件的條碼不再顯示（例如在取件完成頁按瀏覽器返回）
-  if (/^C2\//.test(r)) { const s = r.split('/')[1]; if (!chosen(s).some(id => S.rem[id])) { r = stack[stack.length - 1] = 'B1'; history.replaceState({}, '', '#B1'); } }
+  // 沒有東西可顯示就回購買清單（例如在取件完成頁按瀏覽器返回，或復原後再按前進）
+  const [pg, ps] = r.split('/');
+  if ((pg === 'B2' && !ready(ps).length) || (pg === 'C2' && !chosen(ps).length) || (pg === 'C3' && !lastOf(ps).length)) { r = stack[stack.length - 1] = 'B1'; history.replaceState({}, '', '#B1'); }
   const [n, a, b] = r.split('/');
   const keep = r === lastRoute ? [...app.querySelectorAll('.body')].map(x => x.scrollTop) : [];
   app.innerHTML = V[n](a, b) + (OV ? OVS[OV.k](OV) : '');
@@ -506,8 +516,10 @@ const A = {
   cancelB2: () => stack[stack.length - 2] === 'B1' ? back() : rep('B1'),
   regen: () => back(),
   qr: d => { S.qr[d.s] = !S.qr[d.s]; render(); },
-  picked: d => { S.bk = { ...S.rem }; chosen(d.s).forEach(id => { S.rem[id] = false; }); go('C3/' + d.s); },
-  undo: () => { if (S.bk) S.rem = S.bk; S.bk = null; back(); },
+  picked: d => { const ids = S.last[d.s] = chosen(d.s); ids.forEach(id => { S.rem[id] = false; }); go('C3/' + d.s); },
+  // 只還原這家門市最近取走的一批，並回到那一批的條碼
+  undo: d => { const ids = lastOf(d.s); S.sel[d.s] = {}; ids.forEach(id => { S.rem[id] = S.sel[d.s][id] = true; }); delete S.last[d.s];
+    if (stack[stack.length - 2] === 'C2/' + d.s) back(); else rep('C2/' + d.s); },
   pickOpt: d => { buyOf(d.p)[d.k] = +d.i; render(); },
   qty: d => { const b = buyOf(d.p); b.q = Math.max(1, Math.min(9, b.q + +d.d)); render(); },
   setStore: d => { S.store = d.s; SV = ''; back(); },

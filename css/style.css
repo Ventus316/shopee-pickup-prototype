@@ -556,9 +556,8 @@ svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tabbar button.on::before{top:3px}
 .pick .pgo{position:absolute;inset:0;width:100%;border-radius:12px}
 .pick{cursor:pointer}
-.pick>:not(.pgo):not(.prs){pointer-events:none}
-.pick .prs{position:relative;max-height:72px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
-.pick .prs::-webkit-scrollbar{display:none}
+.pick>:not(.pgo){pointer-events:none}
+.pick .prs{position:relative;min-height:84px}
 .pick .due svg,.pick .chev{color:var(--n600)}
 .sec-h{padding-left:4px}
 .stc .nm .tag{position:relative;top:2px}
