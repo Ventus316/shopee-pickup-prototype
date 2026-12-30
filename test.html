@@ -63,9 +63,9 @@ const T=[
  {n:'查包裹',s:['你買了墨綠色保溫瓶','訂單末四碼 5307'],h:'請找出',q:['今天拿得到嗎？','預計哪天到？','到哪家店？']},
  {n:'取件',s:['下班後','你到了 7-11 信義公司門市'],h:'要在 App 做的事',q:['叫出取件條碼，要能一次領走這家店今天全部的包裹'],w:'你在 7-11 信義公司門市',b:['叫出條碼，一次領走今天全部的包裹'],hit:(r,x)=>code3(r,x)||picked3()},
  {n:'復原',s:['App 已經顯示「取件完成」','但店員說剛才沒刷到，要再刷一次'],h:'要在 App 做的事',q:['讓剛才的取件條碼再出現'],w:'店員沒刷到，要再刷一次',b:['讓剛才的取件條碼再出現'],hit:(r,x)=>code3(r,x)}];
-const code3=(r,x)=>r==='C2/s711'&&x.includes('共 3 件');
+const code3=(r,x)=>r.startsWith('C2/s711/')&&x.includes('共 3 件');
 const li=a=>`<ul>${a.map(v=>`<li>${v}</li>`).join('')}</ul>`;
-const atDone=()=>route()==='C3/s711'&&text().includes('3 件已取');
+const atDone=()=>route().startsWith('C3/s711/')&&text().includes('3 件已取');
 const rem=()=>{try{const r=JSON.parse(getApp()).rem;return [r[4821],r[1093],r[7756]]}catch(e){return [true,true,true]}};
 const picked3=()=>rem().every(v=>!v),allReady=()=>rem().every(Boolean);
 const SUS=['我想我會願意經常使用這個 app','我覺得這個 app 過於複雜','我認為這個 app 很容易使用','我想我需要有人幫助才能使用這個 app','我覺得這個 app 的功能整合得很好','我覺得這個 app 有太多不一致的地方','我可以想像大部份的人很快就可以學會使用這個 app','我覺得這個 app 使用起來很麻煩','我很有自信能使用這個 app','我需要學會很多額外的資訊，才能使用這個 app'];
@@ -120,10 +120,11 @@ function trace(d){
 }
 /* 原型的換頁不寫進瀏覽器歷史，手機返回鍵才不會把受試者帶離題目 */
 function ownHistory(w){
- const h=w.history,real=h.replaceState.bind(h),st=[w.location.hash||'#A1'];
- h.pushState=(a,b,u)=>{st.push(u);real(a,b,u)};
- h.replaceState=(a,b,u)=>{st[st.length-1]=u;real(a,b,u)};
- h.back=()=>{if(st.length>1){st.pop();real({},'',st[st.length-1]);w.dispatchEvent(new w.PopStateEvent('popstate',{state:{}}))}};
+ const h=w.history,real=h.replaceState.bind(h),st=[[h.state,w.location.hash||'#A1']];
+ h.pushState=(a,b,u)=>{st.push([a,u]);real(a,b,u)};
+ h.replaceState=(a,b,u)=>{st[st.length-1]=[a,u];real(a,b,u)};
+ h.go=n=>{if(n<0&&st.length+n>0){st.length+=n;const [a,u]=st[st.length-1];real(a,'',u);w.dispatchEvent(new w.PopStateEvent('popstate',{state:a}))}};
+ h.back=()=>h.go(-1);
 }
 addEventListener('popstate',()=>{if(live)history.pushState({},'')});
 function watch(){

@@ -17,6 +17,9 @@ const ready = s => (READY[s] || []).filter(id => S.rem[id]);
 // 已取走的不算進勾選
 const chosen = s => ready(s).filter(id => S.sel[s] && S.sel[s][id]);
 const lastOf = s => S.last[s] || [];
+// 條碼頁、完成頁的網址帶著那一批的訂單末碼（C2/s711/4821-1093），返回或前進時才不會顯示成別批
+const idsOf = k => (k || '').split('-').filter(Boolean);
+const reviewed = id => REVIEWS.some((r, i) => S.rv[i] && r[2].slice(-4) === id);
 // 條碼跟著勾選的組合變：1 件用那件自己的，全選用門市統一條碼，其餘依訂單末碼算出
 function codeOf(s, ids) {
   if (ids.length === 1) return { code: ORD[ids[0]].code, ver: ids[0].slice(1), seed: ids[0] };
@@ -143,15 +146,15 @@ V.B2 = s => {
 };
 
 // C2 統一條碼
-V.C2 = s => {
-  const st = STORES[s], ids = chosen(s), n = ids.length, isQR = !!S.qr[s], c = codeOf(s, ids);
+V.C2 = (s, k) => {
+  const st = STORES[s], ids = idsOf(k), n = ids.length, isQR = !!S.qr[s], c = codeOf(s, ids);
   const card = `<button class="bc" data-a="qr" data-s="${s}" aria-label="${isQR ? '改回條碼' : '改用 QR Code'}"><span class="nm">${st.n}</span><span class="once">一次取 ${n} 件</span>
     ${isQR ? qr(c.code) : bars(c.seed)}<span class="code">${c.code}</span><span class="ln"></span>
     <span class="alt">${isQR ? `<span class="mini">${bars(c.seed, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${c.ver}</span></span></span></button>`;
-  const inc = `<section class="inc"><div class="hr"><div class="l">這個條碼包含<b>共 ${n} 件</b></div><button data-a="regen" data-s="${s}">${ic('left', 'i18')}重新勾選</button></div>
+  const inc = `<section class="inc"><div class="hr"><div class="l">這個條碼包含<b>共 ${n} 件</b></div><button data-a="regen" data-s="${s}" data-k="${k}">${ic('left', 'i18')}重新勾選</button></div>
     ${ids.map(id => `<div class="r">${img(ORD[id].img, 64)}<div><div class="row-n">${ORD[id].n}</div><div class="row-s">${ORD[id].spec}｜訂單末碼 ${id}</div></div></div>`).join('')}</section>`;
   return `<div class="scr">${topbar('統一條碼')}${ptabs('B1')}<div class="body"><div class="c2">${card}${inc}</div></div>
-  <div class="botbar"><button class="btn" data-a="picked" data-s="${s}">已拿齊 ${n} 件</button></div>${tabbar(4)}</div>`;
+  <div class="botbar"><button class="btn" data-a="picked" data-s="${s}" data-k="${k}">已拿齊 ${n} 件</button></div>${tabbar(4)}</div>`;
 };
 
 // C4 單件取件條碼（已取件的訂單詳情按「重新顯示條碼」；每件各自一個條碼，只供店員重刷，不改取件狀態）
@@ -165,14 +168,14 @@ V.C4 = id => {
 };
 
 // C3 取件完成（返回鍵回購買清單，不回已失效的條碼）
-V.C3 = s => {
-  const ids = lastOf(s), n = ids.length;
+V.C3 = (s, k) => {
+  const ids = idsOf(k), n = ids.length, m = ids.filter(id => !reviewed(id)).length;
   return `<div class="scr white">${topbar('取件完成', false, 'toB1')}${ptabs('D7')}<div class="body"><div class="c3">
   <div class="okc">${ic('checkCircle', '', 'width:44px;height:44px')}</div><h2>取件完成</h2><div class="s">${n} 件已取，訂單已完成</div>
   <div class="col"><button class="btn out" data-a="undo" data-s="${s}">${ic('left', 'i18')}按錯了？回條碼</button>
   <div class="done">${ids.map(id => `<div class="r">${img(ORD[id].img, 46)}${ORD[id].n}${ic('check')}</div>`).join('')}</div>
-  <div class="rev">${ic('star')}<b>評價這 ${n} 件商品</b><span>完成評價可得 ${n * 5} 蝦幣</span></div>
-  <button class="btn" data-go="D10">去評價</button></div></div></div>${tabbar(4)}</div>`;
+  ${m ? `<div class="rev">${ic('star')}<b>評價這 ${m} 件商品</b><span>完成評價可得 ${m * 5} 蝦幣</span></div>
+  <button class="btn" data-go="D10">去評價</button>` : ''}</div></div></div>${tabbar(4)}</div>`;
 };
 
 // C1 推播通知（鎖定畫面）
@@ -257,7 +260,7 @@ V.D10 = () => {
 // D11 訂單詳情（依狀態：可取貨、已取件、運送中、待出貨、已完成）
 V.D11 = id => {
   const o = ord(id), st = STORES[o.store], s = ostate(id);
-  const head = { ready: [o.detailDue, ''], picked: ['訂單已完成｜記得給評價領蝦幣', ''], ship: [o.etaLong + '，到店後推播通知', ' ship'], pending: ['賣家準備出貨｜' + o.etaLong, ' ship'], done: [`訂單已完成｜${o.doneAt}`, ''] }[s];
+  const head = { ready: [o.detailDue, ''], picked: [reviewed(id) ? '訂單已完成｜已評價' : '訂單已完成｜記得給評價領蝦幣', ''], ship: [o.etaLong + '，到店後推播通知', ' ship'], pending: ['賣家準備出貨｜' + o.etaLong, ' ship'], done: [`訂單已完成｜${o.doneAt}`, ''] }[s];
   const step = { pending: 0, ship: 2, ready: 3, picked: 4, done: 4 }[s];
   const tl = ['已付款', '已出貨', '運送中', '到店可取', '已取件'].map((t, i) => `<li class="${i <= step ? 'on' : ''}${i === step ? ' now' : ''}"><i></i>${t}</li>`).join('');
   const bar = s === 'ready' ? `<div class="botbar"><button class="btn" data-a="openB2" data-s="${o.store}">產生統一條碼</button></div>`
@@ -442,7 +445,8 @@ const OVS = {
 
 /* ========== 路由 ========== */
 const valid = r => { const [n, a, b] = r.split('/'); if (!V[n]) return false;
-  if (['B2', 'C2', 'C3'].includes(n)) return !!STORES[a] && !!READY[a];
+  if (n === 'B2') return !!READY[a];
+  if (n === 'C2' || n === 'C3') return !!READY[a] && idsOf(b).length > 0 && idsOf(b).every(id => READY[a].includes(id));
   if (n === 'C4') return !!(ORD[a] && ORD[a].code && !S.rem[a]);
   if (n === 'D11') return !!(a && ord(a));
   if (n === 'E1') return true;
@@ -456,14 +460,18 @@ const valid = r => { const [n, a, b] = r.split('/'); if (!V[n]) return false;
 const start = decodeURIComponent(location.hash.slice(1));
 let stack = [valid(start) && !/^(B2|C2|C3)/.test(start) ? start : 'A1'];
 let lastRoute = '', scrollTo_ = null;
-history.replaceState({}, '', '#' + stack[0]);
+// 每筆瀏覽器紀錄都記位置，返回、前進時才知道往哪走、走幾步
+let pos = (history.state && history.state.i) || 0, then = null;
+const put = r => { stack[stack.length - 1] = r; history.replaceState({ i: pos }, '', '#' + r); };
+const push = r => history.pushState({ i: ++pos }, '', '#' + r);
+put(stack[0]);
 const top = () => stack[stack.length - 1];
 function render() {
   let r = top();
-  if (!valid(r)) { r = stack[stack.length - 1] = 'A1'; history.replaceState({}, '', '#A1'); }
+  if (!valid(r)) put(r = 'A1');
   // 沒有東西可顯示就回購買清單（例如在取件完成頁按瀏覽器返回，或復原後再按前進）
-  const [pg, ps] = r.split('/');
-  if ((pg === 'B2' && !ready(ps).length) || (pg === 'C2' && !chosen(ps).length) || (pg === 'C3' && !lastOf(ps).length)) { r = stack[stack.length - 1] = 'B1'; history.replaceState({}, '', '#B1'); }
+  const [pg, ps, pk] = r.split('/');
+  if ((pg === 'B2' && !ready(ps).length) || (pg === 'C2' && !idsOf(pk).every(id => S.rem[id])) || (pg === 'C3' && lastOf(ps).join('-') !== pk)) put(r = 'B1');
   const [n, a, b] = r.split('/');
   const keep = r === lastRoute ? [...app.querySelectorAll('.body')].map(x => x.scrollTop) : [];
   app.innerHTML = V[n](a, b) + (OV ? OVS[OV.k](OV) : '');
@@ -477,13 +485,19 @@ function render() {
   } else if (OV) { const f = app.querySelector('.ovs'); if (f && !f.contains(document.activeElement)) { f.setAttribute('tabindex', '-1'); f.focus({ preventScroll: true }); } }
   lastRoute = r; save();
 }
-function go(r) { OV = null; stack.push(r); history.pushState({}, '', '#' + r); render(); }
-function rep(r) { OV = null; stack[stack.length - 1] = r; history.replaceState({}, '', '#' + r); render(); }
-function tab(r) { OV = null; stack = [r]; history.pushState({}, '', '#' + r); render(); }
+function go(r) { OV = null; stack.push(r); push(r); render(); }
+function rep(r) { OV = null; put(r); render(); }
+function tab(r) { OV = null; stack = [r]; push(r); render(); }
 function back() { OV = null; if (stack.length > 1) history.back(); else rep('A1'); }
-// 返回／前進／手動改網址：依網址對齊堆疊
-addEventListener('popstate', () => { OV = null; const h = decodeURIComponent(location.hash.slice(1));
-  if (stack.length > 1 && stack[stack.length - 2] === h) stack.pop(); else if (h !== top()) stack.push(valid(h) ? h : 'A1');
+// 流程走完後換到 a → b：先退回這趟的起點再換，按返回才不會又回到完成頁
+function restart(a, b) { if (then) return; OV = null; const f = () => { put(a); go(b); };
+  if (stack.length > 1) { then = f; history.go(1 - stack.length); } else f(); }
+// 返回／前進／手動改網址：依紀錄位置對齊堆疊
+addEventListener('popstate', () => { OV = null; const h = decodeURIComponent(location.hash.slice(1)), r = valid(h) ? h : 'A1';
+  const i = history.state && history.state.i >= 0 ? history.state.i : pos + 1, d = i - pos; pos = i;
+  if (d === 1) stack.push(r); else if (d < 0 && -d < stack.length) stack = stack.slice(0, d); else if (d) stack = [r];
+  put(r);
+  if (then) { const f = then; then = null; return f(); }
   render(); });
 
 /* ========== 動作（對應 Figma 原型的 reactions，加上網頁補做的） ========== */
@@ -506,20 +520,21 @@ function sendMsg(id, t) {
 }
 const A = {
   back,
-  toB1: () => { OV = null; stack = ['A1', 'B1']; history.pushState({}, '', '#B1'); render(); },
+  toB1: () => restart('A1', 'B1'),
   fold: d => { S.open[d.s] = !S.open[d.s]; render(); },
   openB2: d => openB2(d.s),
   notif: d => openB2(d.s),
   openStore: d => { S.open[d.s] = true; scrollTo_ = d.s; go('B1'); },
   tog: d => { const m = S.sel[d.s] || (S.sel[d.s] = {}); m[d.id] = !m[d.id]; render(); },
-  gen: d => { if (chosen(d.s).length) go('C2/' + d.s); },
+  gen: d => { const ids = chosen(d.s); if (ids.length) go(`C2/${d.s}/${ids.join('-')}`); },
   cancelB2: () => stack[stack.length - 2] === 'B1' ? back() : rep('B1'),
-  regen: () => back(),
+  // 回到勾選，勾的是條碼上那幾件
+  regen: d => { S.sel[d.s] = {}; idsOf(d.k).forEach(id => { S.sel[d.s][id] = true; }); if (stack[stack.length - 2] === 'B2/' + d.s) back(); else rep('B2/' + d.s); },
   qr: d => { S.qr[d.s] = !S.qr[d.s]; render(); },
-  picked: d => { const ids = S.last[d.s] = chosen(d.s); ids.forEach(id => { S.rem[id] = false; }); go('C3/' + d.s); },
+  picked: d => { const ids = S.last[d.s] = idsOf(d.k); ids.forEach(id => { S.rem[id] = false; }); go(`C3/${d.s}/${d.k}`); },
   // 只還原這家門市最近取走的一批，並回到那一批的條碼
-  undo: d => { const ids = lastOf(d.s); S.sel[d.s] = {}; ids.forEach(id => { S.rem[id] = S.sel[d.s][id] = true; }); delete S.last[d.s];
-    if (stack[stack.length - 2] === 'C2/' + d.s) back(); else rep('C2/' + d.s); },
+  undo: d => { const ids = lastOf(d.s), c2 = `C2/${d.s}/${ids.join('-')}`; S.sel[d.s] = {}; ids.forEach(id => { S.rem[id] = S.sel[d.s][id] = true; }); delete S.last[d.s];
+    if (stack[stack.length - 2] === c2) back(); else rep(c2); },
   pickOpt: d => { buyOf(d.p)[d.k] = +d.i; render(); },
   qty: d => { const b = buyOf(d.p); b.q = Math.max(1, Math.min(9, b.q + +d.d)); render(); },
   setStore: d => { S.store = d.s; SV = ''; back(); },
@@ -555,7 +570,7 @@ const A = {
   crm: d => { S.cart.splice(+d.i, 1); render(); toast('已從購物車移除'); },
   order: d => { coItems(d.p).forEach(c => { const x = P[c.p]; S.orders.push({ id: String(6121 + S.orders.length), store: S.store, n: x.n, img: x.img, spec: x.colors[c.c] + (x.caps.length > 1 ? ' ' + x.caps[c.k][0] : ''), st: 'pending', etaLong: '預計 12/03（四）到店' }); });
     if (d.p === 'cart') S.cart = []; go('E6/' + d.p); },
-  toD6: () => { OV = null; stack = ['D2', 'D6']; history.pushState({}, '', '#D6'); render(); },
+  toD6: () => restart('D2', 'D6'),
   // 聊聊、優惠券
   csend: d => sendMsg(d.id, d.t),
   claim: d => { S.cpn[d.id] = true; render(); toast('已領取，結帳時自動套用'); },
