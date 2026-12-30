@@ -65,10 +65,10 @@ export const STORES = {
 
 // 訂單：可取貨（ready）與運送中（ship）
 export const ORD = {
-  4821: { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
-  1093: { store: 's711', n: '純棉短袖 T 恤', img: 'img/shirt.jpg', spec: '白色 L', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
-  7756: { store: 's711', n: '馬卡龍防摔手機殼', img: 'img/case.jpg', spec: 'iPhone 15', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
-  3388: { store: 'sfm', n: '隨行咖啡杯 防漏蓋', img: 'img/cup3.jpg', spec: '珍珠白', due: '期限 12/06，剩 5 天', detailDue: '請在 12/06 前取件，剩 5 天', ready: true, st: 'ready' },
+  4821: { code: 'SP 2026 1201 4821 6', store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  1093: { code: 'SP 2026 1201 1093 2', store: 's711', n: '純棉短袖 T 恤', img: 'img/shirt.jpg', spec: '白色 L', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  7756: { code: 'SP 2026 1201 7756 9', store: 's711', n: '馬卡龍防摔手機殼', img: 'img/case.jpg', spec: 'iPhone 15', due: '期限 12/05，剩 4 天', detailDue: '請在 12/05 前取件，剩 4 天', ready: true, st: 'ready' },
+  3388: { code: 'SP 2026 1202 3388 5', store: 'sfm', n: '隨行咖啡杯 防漏蓋', img: 'img/cup3.jpg', spec: '珍珠白', due: '期限 12/06，剩 5 天', detailDue: '請在 12/06 前取件，剩 5 天', ready: true, st: 'ready' },
   2290: { store: 's711', n: '馬卡龍保溫瓶', img: 'img/cup4.jpg', spec: '蜜桃', eta: '12/04 到店', etaLong: '預計 12/04（五）到店', st: 'ship' },
   5307: { store: 'sfm', n: '真空保溫瓶 750ml', img: 'img/cup2.jpg', spec: '墨綠', eta: '12/03 到店', etaLong: '預計 12/03（四）到店', st: 'ship' },
   6120: { store: 's711', n: '不鏽鋼保溫瓶 500ml', img: 'img/cup1.jpg', spec: '霧灰', etaLong: '預計 12/03（四）到店', st: 'pending' },

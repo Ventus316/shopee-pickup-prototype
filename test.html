@@ -69,7 +69,7 @@ const atDone=()=>route()==='C3/s711'&&text().includes('3 件已取');
 const rem=()=>{try{const r=JSON.parse(getApp()).rem;return [r[4821],r[1093],r[7756]]}catch(e){return [true,true,true]}};
 const picked3=()=>rem().every(v=>!v),allReady=()=>rem().every(Boolean);
 const SUS=['我想我會願意經常使用這個 app','我覺得這個 app 過於複雜','我認為這個 app 很容易使用','我想我需要有人幫助才能使用這個 app','我覺得這個 app 的功能整合得很好','我覺得這個 app 有太多不一致的地方','我可以想像大部份的人很快就可以學會使用這個 app','我覺得這個 app 使用起來很麻煩','我很有自信能使用這個 app','我需要學會很多額外的資訊，才能使用這個 app'];
-const NAME={A1:'首頁',B1:'購買清單',B2:'選取件',C1:'推播',C2:'條碼',C3:'取件完成',D1:'通知',D2:'我的',D3:'運送中',D5:'待付款',D6:'待出貨',D7:'已完成',D8:'不成立',D9:'退貨退款',D10:'評價',D11:'訂單詳情',E1:'搜尋結果',E2:'商品頁',Q:'搜尋',CL:'聊聊',CH:'聊天室',CART:'購物車',F1:'商城',F2:'直播',W:'錢包',CP:'優惠券'};
+const NAME={A1:'首頁',B1:'購買清單',B2:'選取件',C1:'推播',C2:'條碼',C3:'取件完成',C4:'單件條碼',D1:'通知',D2:'我的',D3:'運送中',D5:'待付款',D6:'待出貨',D7:'已完成',D8:'不成立',D9:'退貨退款',D10:'評價',D11:'訂單詳情',E1:'搜尋結果',E2:'商品頁',Q:'搜尋',CL:'聊聊',CH:'聊天室',CART:'購物車',F1:'商城',F2:'直播',W:'錢包',CP:'優惠券'};
 const STEPS=['hi','t0','a0','t1','t2','sus','end'];
 const fresh=()=>({step:'hi',use:'',agree:false,at:'',reload:0,running:false,snap:null,t:T.map(()=>null),ans:{can:'',day:'',shop:''},sus:Array(10).fill(0)});
 let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}

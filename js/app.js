@@ -1,7 +1,7 @@
 // 蝦皮取件優化｜可操作原型。畫面、文字、流程照 Figma「蝦皮取件優化 UI」04 Prototype；
 // Figma 沒畫但使用者自然會點的地方（搜尋、購物車、聊聊、評價、優惠券、門市編輯…）也補上反應。
 import { ICONS, P, STORES, ORD, READY, SHIP, PENDING, DONE, REVIEWS, HOME_GRID, MALL_GRID, LIVES, BARS_711,
-  HOT, PICKWORDS, SYN, NEARBY, THREADS, QUICK_ASK, COUPONS, COINLOG } from './data.js?v=8';
+  HOT, PICKWORDS, SYN, NEARBY, THREADS, QUICK_ASK, COUPONS, COINLOG } from './data.js?v=9';
 
 const app = document.getElementById('app');
 const KEY = 'shopee-pickup-figma-v1';
@@ -37,7 +37,7 @@ function toast(msg) { const el = document.getElementById('toast'); if (!el) retu
 function bars(s, w = 280, h = 96) {
   let r = '';
   if (s === 's711') r = BARS_711.map(([x, bw]) => `<rect x="${x}" y="0" width="${bw}" height="96"/>`).join('');
-  else { let seed = 3388, x = 0; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+  else { let seed = +s || 3388, x = 0; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
     while (x < 276) { const bw = 1 + Math.floor(rnd() * 3.4); r += `<rect x="${x}" y="0" width="${bw}" height="96"/>`; x += bw + 1 + Math.floor(rnd() * 3); } }
   return `<svg class="bars" viewBox="0 0 280 96" preserveAspectRatio="none" width="${w}" height="${h}" fill="#111" role="img" aria-label="取件條碼">${r}</svg>`;
 }
@@ -110,7 +110,8 @@ function storeCard(s) {
   const gen = (full) => r.length ? `<button class="gen${full ? ' full' : ''}" data-a="openB2" data-s="${s}">產生統一條碼</button>` : `<button class="wait${full ? ' full' : ''}" data-hint="${etaHint}">${ic('truck', 'i18')}尚未到店</button>`;
   const hd = `<button class="hd" data-a="fold" data-s="${s}" aria-expanded="${!!open}"><span class="nm">${st.n}${tag(s)}</span>${ic(open ? 'up' : 'down', 'chev')}<span class="st">${counts}</span></button><div class="ln"></div>`;
   if (!open) {
-    const th = (r.length ? r : sh).map(id => img(ORD[id].img, 48)).join('');
+    // 收合時也看得到運送中的商品（貨車角標），不用逐一展開門市找
+    const th = r.map(id => img(ORD[id].img, 36)).join('') + sh.map(id => `<span class="tship" role="img" aria-label="運送中：${ORD[id].n}">${img(ORD[id].img, 36)}<i>${ic('truck')}</i></span>`).join('');
     return `<section class="sc" data-sid="${s}">${hd}<div class="ft"><div class="thumbs">${th}</div>${gen()}</div></section>`;
   }
   const item = (id, isShip) => `<button class="it" data-go="D11/${id}">${img(ORD[id].img, 40)}<span class="tx"><span class="row-n" style="display:block">${ORD[id].n}</span><span class="row-s" style="display:block">${ORD[id].spec}｜訂單末碼 ${id}</span>${isShip ? '' : `<span class="d">${ic('clock', 'i14')}${ORD[id].due}</span>`}</span>${isShip ? `<span class="eta">${ORD[id].eta}</span>` : ''}</button>`;
@@ -137,11 +138,21 @@ V.C2 = s => {
   const st = STORES[s], ids = chosen(s), n = ids.length, isQR = !!S.qr[s];
   const card = `<button class="bc" data-a="qr" data-s="${s}" aria-label="${isQR ? '改回條碼' : '改用 QR Code'}"><span class="nm">${st.n}</span><span class="once">一次取 ${n} 件</span>
     ${isQR ? qr(st.code) : bars(s)}<span class="code">${st.code}</span><span class="ln"></span>
-    <span class="alt">${isQR ? `<span style="width:64px;display:grid;place-items:center">${bars(s, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${st.ver}</span></span></span></button>`;
+    <span class="alt">${isQR ? `<span class="mini">${bars(s, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${st.ver}</span></span></span></button>`;
   const inc = `<section class="inc"><div class="hr"><div class="l">這個條碼包含<b>共 ${n} 件</b></div><button data-a="regen" data-s="${s}">${ic('left', 'i18')}重新勾選</button></div>
     ${ids.map(id => `<div class="r">${img(ORD[id].img, 64)}<div><div class="row-n">${ORD[id].n}</div><div class="row-s">${ORD[id].spec}｜訂單末碼 ${id}</div></div></div>`).join('')}</section>`;
   return `<div class="scr">${topbar('統一條碼')}${ptabs('B1')}<div class="body"><div class="c2">${card}${inc}</div></div>
   <div class="botbar"><button class="btn" data-a="picked" data-s="${s}">已拿齊 ${n} 件</button></div>${tabbar(4)}</div>`;
+};
+
+// C4 單件取件條碼（已取件的訂單詳情按「重新顯示條碼」；每件各自一個條碼，只供店員重刷，不改取件狀態）
+V.C4 = id => {
+  const o = ORD[id], st = STORES[o.store], isQR = !!S.qr[id];
+  return `<div class="scr">${topbar('取件條碼')}<div class="body"><div class="c2"><button class="bc" data-a="qr" data-s="${id}" aria-label="${isQR ? '改回條碼' : '改用 QR Code'}"><span class="nm">${st.n}</span><span class="once">只取這 1 件</span>
+    ${isQR ? qr(o.code) : bars(id)}<span class="code">${o.code}</span><span class="ln"></span>
+    <span class="alt">${isQR ? `<span class="mini">${bars(id, 52, 48)}</span>` : ic('qr', '', 'width:64px;height:64px;stroke-width:1.2')}<span><b>${isQR ? '改回條碼' : '改用 QR Code'}</b><span>驗證碼 末三碼 ${id.slice(1)}</span></span></span></button>
+  <section class="inc"><div class="hr"><div class="l">這個條碼包含<b>共 1 件</b></div></div>
+    <div class="r">${img(o.img, 64)}<div><div class="row-n">${o.n}</div><div class="row-s">${o.spec}｜訂單末碼 ${id}</div></div></div></section></div></div>${tabbar(4)}</div>`;
 };
 
 // C3 取件完成（返回鍵回購買清單，不回已失效的條碼）
@@ -241,7 +252,7 @@ V.D11 = id => {
   const step = { pending: 0, ship: 2, ready: 3, picked: 4, done: 4 }[s];
   const tl = ['已付款', '已出貨', '運送中', '到店可取', '已取件'].map((t, i) => `<li class="${i <= step ? 'on' : ''}${i === step ? ' now' : ''}"><i></i>${t}</li>`).join('');
   const bar = s === 'ready' ? `<div class="botbar"><button class="btn" data-a="openB2" data-s="${o.store}">產生統一條碼</button></div>`
-    : (s === 'picked' || s === 'done') ? `<div class="botbar"><button class="btn out" data-go="D10">去評價</button></div>` : '';
+    : (s === 'picked' || s === 'done') ? `<div class="botbar two">${s === 'picked' ? `<button class="btn" data-go="C4/${id}">重新顯示條碼</button>` : ''}<button class="btn out" data-go="D10">去評價</button></div>` : '';
   return `<div class="scr">${topbar('訂單詳情')}<div class="body"><div class="det">
   <div class="stt${head[1]}"><b>${ST_L[s]}</b><span>${head[0]}</span></div>
   <div class="card sto"><div class="l">取件門市</div><div class="n">${st.n}</div><div class="a">${st.addr}</div></div>
@@ -423,6 +434,7 @@ const OVS = {
 /* ========== 路由 ========== */
 const valid = r => { const [n, a, b] = r.split('/'); if (!V[n]) return false;
   if (['B2', 'C2', 'C3'].includes(n)) return !!STORES[a] && !!READY[a];
+  if (n === 'C4') return !!(ORD[a] && ORD[a].code && !S.rem[a]);
   if (n === 'D11') return !!(a && ord(a));
   if (n === 'E1') return true;
   if (n === 'E3') return !!P[a] && (!b || b === 'cart');
